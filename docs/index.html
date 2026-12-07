@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Scoring</title>
+<meta name="claude:search" content="Outil web de lead scoring : il donne à chaque prospect d'une campagne de prospection téléphonique une probabilité de signer, trie la liste d'appels et explique chaque score. On règle la part des prospects que l'équipe peut appeler, on importe un fichier CSV et on consulte le détail d'un prospect. Page sombre bleu nuit avec une courbe de gain, un tableau priorisé et des barres d'explication SHAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and exact, like a sales-ops instrument
+   IDEA an atlas plate for a sales campaign: the gain curve is the map of where the signatures are
+   PICTURE the gain curve, large, with the team's capacity as a moving line and the result read off it
+   COLOUR deep sea ground in both themes, sky for the model and positives, signal pink for what lowers a score, white ink
+   TYPE Hanken Grotesk 300 very large for figures + Hanken Grotesk for text
+   LAYOUT laptop: title and controls left, curve right, list then detail side by side; phone: title, curve, controls, list, detail */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f50;--line:#24476b;--ink:#ffffff;--soft:#b8c9dc;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}
+a{color:var(--sky)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.top h1{font-size:clamp(32px,4vw,48px)}
+.lead{font-size:18px;margin:14px 0 22px;max-width:34em}
+.lead b{color:var(--sky);font-weight:600}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:16px}
+.ctl label{font-weight:600;display:block;margin-bottom:6px}
+.src{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--sky)}
+.btn[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sky);height:44px}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cap output{font-size:22px;font-weight:600;white-space:nowrap}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res div{border-top:1px solid var(--line);padding-top:8px}
+.big{font-size:clamp(34px,4.5vw,52px);font-weight:300;line-height:1;white-space:nowrap}
+.res .k{font-size:14px;color:var(--soft)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 8px;display:flex;flex-direction:column}
+.chart h2{font-size:20px}
+.fig{position:relative;flex:1;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.note{font-size:14px;margin:8px 0 0}
+.ctx{margin-top:16px;padding:12px 14px;border-left:3px solid var(--sky);background:var(--panel);border-radius:0 8px 8px 0;font-size:15px}
+.err{color:var(--pink);font-weight:600}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.chart{order:-1}.top .intro{order:-2}}
+</style>
+<section class="band">
+<div class="wrap top">
+  <div class="intro">
+    <h1>Lead scoring : qui appeler en priorité ?</h1>
+    <p class="lead">En appelant les 20 % de prospects les mieux notés, l'équipe obtient <b id="lead67">67 % des signatures</b>, plus de trois fois mieux qu'au hasard.</p>
+    <div class="ctl">
+      <div>
+        <label>Vos prospects</label>
+        <div class="src">
+          <button class="btn" id="bEx" aria-pressed="true">Fichier d'exemple</button>
+          <button class="btn" id="bUp" aria-pressed="false">Importer un CSV</button>
+          <input type="file" id="file" accept=".csv,text/csv" hidden>
+        </div>
+        <p class="note soft" id="srcNote">500 prospects du jeu de test, jamais vus par le modèle.</p>
+      </div>
+      <div>
+        <div class="cap"><label for="cap">Part que l'équipe peut appeler</label><output id="capOut">20 %</output></div>
+        <input type="range" id="cap" min="5" max="100" step="5" value="20">
+      </div>
+      <div class="res">
+        <div><div class="big" id="rScore">–</div><div class="k">signatures attendues avec le score</div></div>
+        <div><div class="big soft" id="rRand">–</div><div class="k">au hasard</div></div>
+        <div><div class="big" id="rGain" style="color:var(--sky)">–</div><div class="k" id="rCalls">appels</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chart">
+    <h2>Deux tiers des signatures se trouvent dans le premier cinquième de la liste</h2>
+    <div class="fig"><svg id="gain" role="img" aria-label="Courbe de gain : part des signatures obtenues selon la part des prospects appelés"></svg></div>
+    <p class="note soft">Courbe de gain mesurée sur 8 238 appels de test. La ligne verticale suit la capacité choisie.</p>
+  </div>
+</div>
+<div class="wrap"><div class="ctx" id="ctx" hidden></div></div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.head h2{font-size:28px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:14px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:var(--panel)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sky)}
+.dot.off{background:transparent;border:1px solid var(--line)}
+.pb{display:flex;align-items:center;gap:8px;min-width:120px}
+.pb i{display:block;height:8px;border-radius:4px;background:var(--sky)}
+.pb span{white-space:nowrap;font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+.why{font-size:14px;color:var(--soft)}
+.why b{color:var(--ink);font-weight:500}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.det{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.det h3{font-size:22px}
+.prob{display:flex;align-items:baseline;gap:14px;margin:10px 0 4px}
+.prob .big{font-size:clamp(44px,6vw,64px)}
+.prof{font-size:15px;margin:10px 0 16px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;font-size:14px}
+.bar .t{text-align:right;padding-right:10px}
+.bar .l,.bar .r{height:16px;position:relative}
+.bar .l i{position:absolute;right:0;top:0;bottom:0;background:var(--pink);border-radius:3px 0 0 3px}
+.bar .r i{position:absolute;left:0;top:0;bottom:0;background:var(--sky);border-radius:0 3px 3px 0}
+.bar .r{border-left:1px solid var(--soft)}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}.det{position:static}}
+@media(max-width:600px){.hide-s{display:none}.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.bar .t{grid-column:1/-1;text-align:left}}
+</style>
+<section class="band" style="padding-top:8px">
+<div class="wrap work">
+  <div>
+    <div class="head">
+      <h2>Liste d'appels priorisée</h2>
+      <button class="btn" id="copy">Copier la liste (CSV)</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Rang</th><th>À appeler</th><th>Prospect</th><th>Probabilité</th><th class="hide-s">Pourquoi</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="soft" id="loading">Chargement du modèle…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager"><button class="btn" id="prev">Précédent</button><span id="page" class="soft"></span><button class="btn" id="next">Suivant</button></div>
+  </div>
+  <aside class="det" id="det" aria-live="polite"><p class="soft">Choisissez un prospect dans la liste.</p></aside>
+</div>
+</section>
+
+<style>
+.method{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:20px}
+.cols h3{font-size:19px;margin-bottom:8px}
+.cols p,.cols li{color:var(--soft);font-size:16px}
+.cols ul{padding-left:18px;margin:0}
+.cols li{margin-bottom:6px}
+.cols strong{color:var(--ink);font-weight:600}
+.mt td,.mt th{padding:8px 6px}
+.mt tr.best td{color:var(--sky);font-weight:600}
+footer{border-top:1px solid var(--line);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band method">
+<div class="wrap">
+  <h2 style="font-size:32px">Comment le score est construit</h2>
+  <div class="cols">
+    <div>
+      <h3>Les données</h3>
+      <p>41 188 appels réels d'une campagne de prospection d'une banque portugaise (2008 – 2010), pour vendre un dépôt à terme : profil du prospect, historique de contact, contexte économique, et signature ou non. Seulement <strong>11 %</strong> des appels aboutissent.</p>
+      <p>La <strong>durée de l'appel</strong> est exclue : elle prédit très bien la signature, mais on ne la connaît qu'après l'appel. Le modèle n'utilise que ce qu'on sait avant d'appeler.</p>
+    </div>
+    <div>
+      <h3>Trois modèles comparés</h3>
+      <div class="scroll"><table class="mt"><thead><tr><th>Modèle</th><th style="text-align:right">AUC (validation croisée)</th><th style="text-align:right">Top 20 %</th></tr></thead><tbody id="models"></tbody></table></div>
+      <p class="note">Validation croisée à 5 plis, puis test sur 20 % des données mises de côté. Chaque score est expliqué avec SHAP, calculé ici directement dans le navigateur.</p>
+    </div>
+    <div>
+      <h3>Ce que disent les données</h3>
+      <ul>
+        <li><strong>Un ancien client satisfait</strong> signe dans 65 % des cas.</li>
+        <li>Appeler sur <strong>portable</strong> : 15 % de signatures, contre 5 % sur un fixe.</li>
+        <li>Les <strong>étudiants</strong> et les <strong>retraités</strong> signent 2 à 3 fois plus que la moyenne.</li>
+        <li><strong>Insister ne paie pas</strong> : dès le 3ᵉ appel, le taux passe sous la moyenne.</li>
+      </ul>
+      <p class="note">Limite : données d'une seule banque, de 2008 à 2010. En entreprise, le modèle serait réentraîné sur l'historique de l'équipe.</p>
+    </div>
+  </div>
+</div>
+</section>
+<footer class="band" style="padding-block:20px">
+  <div class="wrap"><span>Projet réalisé par <strong>Adam Amrani</strong>, étudiant ingénieur Data &amp; IA à l'EFREI Paris</span><span><a href="https://github.com/adm95560">GitHub</a> · <a href="https://www.linkedin.com/in/adam-amrani">LinkedIn</a></span></div>
+  <div class="wrap soft" style="font-size:13px;margin-top:6px">Données : Moro, Cortez et Rita (2014), jeu Bank Marketing, UCI Machine Learning Repository, licence CC BY 4.0.</div>
+</footer>
+
+<script src="scorer.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = v => Math.round(v * 100) + " %";
+const PER = 20;
+let model, scorer, data = [], page = 0, sel = null, ctxEffect = 0;
+
+const priority = s => s >= 0.5 ? "Haute" : s >= 0.2 ? "Moyenne" : "Basse";
+
+function parseCSV(text) {
+  const lines = text.replace(/^﻿/, "").split(/\r?\n/).filter(l => l.trim());
+  const sep = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ";" : ",";
+  const cut = l => l.split(sep).map(v => v.trim().replace(/^"(.*)"$/, "$1"));
+  const head = cut(lines[0]);
+  return { head, rows: lines.slice(1).map(l => { const v = cut(l), o = {}; head.forEach((h, i) => o[h] = v[i]); return o; }) };
+}
+
+async function scoreAll(rows) {
+  const out = [];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r.id_prospect) r.id_prospect = "P" + String(i + 1).padStart(4, "0");
+    const { score, contrib } = scorer.run(r);
+    out.push({ row: r, score, contrib, why: scorer.personal(r, contrib) });
+    if (i % 50 === 49) { $("loading") && ($("loading").textContent = `Calcul des scores… ${i + 1} / ${rows.length}`); await new Promise(f => setTimeout(f)); }
+  }
+  out.sort((a, b) => b.score - a.score);
+  out.forEach((d, i) => d.rank = i + 1);
+  ctxEffect = out.reduce((s, d) => s + scorer.context(d.contrib), 0) / out.length;
+  return out;
+}
+
+async function load(text, label) {
+  const { head, rows } = parseCSV(text);
+  const missing = model.input_columns.filter(c => !head.includes(c));
+  if (missing.length) { $("srcNote").innerHTML = `<span class="err">Colonnes manquantes : ${esc(missing.join(", "))}</span>`; return; }
+  if (!rows.length) { $("srcNote").innerHTML = '<span class="err">Le fichier ne contient aucun prospect.</span>'; return; }
+  $("rows").innerHTML = '<tr><td colspan="5" class="soft" id="loading">Calcul des scores…</td></tr>';
+  data = await scoreAll(rows);
+  $("srcNote").textContent = label(rows.length);
+  page = 0; sel = data[0];
+  render();
+}
+
+const capCount = () => Math.max(1, Math.round(data.length * $("cap").value / 100));
+
+function render() {
+  const k = capCount();
+  const withScore = data.slice(0, k).reduce((s, d) => s + d.score, 0);
+  const rand = data.reduce((s, d) => s + d.score, 0) / data.length * k;
+  $("capOut").textContent = $("cap").value + " %";
+  $("rScore").textContent = Math.round(withScore);
+  $("rRand").textContent = Math.round(rand);
+  $("rGain").textContent = "×" + (withScore / rand).toFixed(1).replace(".", ",");
+  $("rCalls").textContent = `pour ${k} appels sur ${data.length} prospects`;
+  const ctx = $("ctx");
+  if (Math.abs(ctxEffect) > 0.1) {
+    ctx.hidden = false;
+    ctx.innerHTML = `<strong>Contexte économique ${ctxEffect > 0 ? "favorable" : "défavorable"}</strong> pour cette campagne (emploi, taux d'intérêt, confiance des ménages). Il joue de la même façon sur tous les prospects : il dit <em>quand</em> lancer la campagne, pas <em>qui</em> appeler, et n'apparaît donc pas dans les raisons individuelles.`;
+  } else ctx.hidden = true;
+  renderRows(k); renderDetail(); drawGain();
+}
+
+function renderRows(k) {
+  const pages = Math.ceil(data.length / PER);
+  page = Math.min(page, pages - 1);
+  $("rows").innerHTML = data.slice(page * PER, page * PER + PER).map(d => {
+    const up = d.why.filter(w => w.v > 0).slice(0, 2).map(w => esc(w.text)).join(" · ");
+    const dn = d.why.filter(w => w.v < 0).slice(0, 1).map(w => esc(w.text)).join("");
+    return `<tr data-r="${d.rank}" class="${d === sel ? "on" : ""}" tabindex="0">
+      <td class="n">${d.rank}</td>
+      <td><span class="dot ${d.rank <= k ? "" : "off"}" title="${d.rank <= k ? "À appeler" : "Hors capacité"}"></span></td>
+      <td>${esc(d.row.id_prospect)}</td>
+      <td><div class="pb"><i style="width:${Math.max(2, d.score * 90)}px"></i><span>${pct(d.score)}</span></div></td>
+      <td class="why hide-s">${up ? "<b>+</b> " + up : ""}${dn ? "<br><b>−</b> " + dn : ""}</td></tr>`;
+  }).join("");
+  $("page").textContent = `Page ${page + 1} sur ${pages}`;
+  $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+}
+
+function renderDetail() {
+  const d = sel; if (!d) return;
+  const r = d.row, top = d.why.slice(0, 8), max = Math.max(...top.map(w => Math.abs(w.v)), 0.01);
+  const lbl = f => scorer.describe(f, r).split(" : ")[1];
+  $("det").innerHTML = `
+    <h3>Prospect ${esc(r.id_prospect)}</h3>
+    <div class="prob"><span class="big">${pct(d.score)}</span><span>de chances de signer<br><strong>Priorité ${priority(d.score).toLowerCase()}</strong> · rang ${d.rank}</span></div>
+    <p class="prof soft">${esc(r.age)} ans, ${esc(lbl("job"))}, ${esc(lbl("marital"))}. Campagne précédente : ${esc(lbl("poutcome"))}. Appels déjà passés dans cette campagne : ${esc(r.campaign)}.</p>
+    <div class="bars">${top.map(w => `<div class="bar"><span class="t">${esc(w.text)}</span>
+      <span class="l">${w.v < 0 ? `<i style="width:${Math.abs(w.v) / max * 100}%"></i>` : ""}</span>
+      <span class="r">${w.v > 0 ? `<i style="width:${w.v / max * 100}%"></i>` : ""}</span></div>`).join("")}</div>
+    <div class="legend"><span style="color:var(--pink)">Fait baisser le score</span><span style="color:var(--sky)">Fait monter le score</span></div>`;
+}
+
+const gainSvg = $("gain");
+function drawGain() {
+  if (!model) return;
+  const W = gainSvg.clientWidth, H = gainSvg.clientHeight, m = { l: W < 520 ? 52 : 56, r: 24, t: 14, b: 44 }, narrow = W < 520;
+  const g = model.metrics.modeles[model.metrics.modele_retenu].courbe_gain;
+  const x = v => m.l + v * (W - m.l - m.r), y = v => H - m.b - v * (H - m.t - m.b);
+  const ticks = W < 520 ? [0, .5, 1] : [0, .2, .4, .6, .8, 1];
+  const c = $("cap").value / 100;
+  // signatures captées à la capacité choisie, interpolées sur la courbe de test
+  let sv = 1;
+  for (let i = 1; i < g.length; i++) if (g[i].pct_appeles >= c) { const a = g[i - 1], b = g[i]; sv = a.pct_signatures + (b.pct_signatures - a.pct_signatures) * (c - a.pct_appeles) / (b.pct_appeles - a.pct_appeles); break; }
+  const path = g.map((p, i) => (i ? "L" : "M") + x(p.pct_appeles).toFixed(1) + " " + y(p.pct_signatures).toFixed(1)).join(" ");
+  const area = path + ` L${x(1)} ${y(0)} L${x(0)} ${y(0)} Z`;
+  const lx = x(c) > W * .6 ? x(c) - 10 : x(c) + 10, anchor = x(c) > W * .6 ? "end" : "start";
+  gainSvg.innerHTML = `
+    <defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient></defs>
+    ${ticks.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="#24476b"/><text x="${m.l - 8}" y="${y(t) + 5}" text-anchor="end">${t * 100} %</text><text x="${x(t)}" y="${H - m.b + 22}" text-anchor="${t === 1 ? "end" : t === 0 ? "start" : "middle"}">${t * 100} %</text>`).join("")}
+    <text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${narrow ? "Prospects appelés" : "Part des prospects appelés, les mieux notés d'abord"}</text>
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="#b8c9dc" stroke-dasharray="5 5"/>
+    <text x="${x(.62)}" y="${y(.5)}" text-anchor="start">Au hasard</text>
+    <path d="${area}" fill="url(#gf)"/><path d="${path}" fill="none" stroke="#8fd3ff" stroke-width="3"/>
+    <line x1="${x(c)}" x2="${x(c)}" y1="${y(0)}" y2="${y(sv)}" stroke="#ff5c8a" stroke-width="2"/>
+    <line x1="${m.l}" x2="${x(c)}" y1="${y(sv)}" y2="${y(sv)}" stroke="#ff5c8a" stroke-width="1" stroke-dasharray="3 4"/>
+    <circle cx="${x(c)}" cy="${y(sv)}" r="6" fill="#ff5c8a"/>
+    <text x="${lx}" y="${y(sv) + (sv > .9 ? 22 : -12)}" text-anchor="${anchor}" style="fill:#fff;font-weight:600">${narrow ? Math.round(sv * 100) + " % des signatures" : Math.round(c * 100) + " % des appels → " + Math.round(sv * 100) + " % des signatures"}</text>`;
+}
+const gainObs = new ResizeObserver(drawGain); gainObs.observe(gainSvg);
+
+$("cap").addEventListener("input", () => data.length && render());
+$("prev").onclick = () => { page--; render(); };
+$("next").onclick = () => { page++; render(); };
+$("rows").addEventListener("click", e => { const tr = e.target.closest("tr[data-r]"); if (tr) { sel = data[tr.dataset.r - 1]; render(); if (innerWidth <= 860) $("det").scrollIntoView({ behavior: "smooth" }); } });
+$("rows").addEventListener("keydown", e => { if (e.key === "Enter") e.target.closest("tr[data-r]")?.click(); });
+$("bUp").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; if (!f) return;
+  $("bUp").setAttribute("aria-pressed", "true"); $("bEx").setAttribute("aria-pressed", "false");
+  await load(await f.text(), n => `${n} prospects importés depuis ${f.name}.`);
+};
+$("bEx").onclick = async () => {
+  $("bEx").setAttribute("aria-pressed", "true"); $("bUp").setAttribute("aria-pressed", "false");
+  await load(await (await fetch("exemple_prospects.csv")).text(), () => "500 prospects du jeu de test, jamais vus par le modèle.");
+};
+$("copy").onclick = async () => {
+  const cols = ["rang", "id_prospect", "probabilite", "a_appeler", "points_forts", "points_faibles"], k = capCount();
+  const q = v => /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  const csv = [cols.join(";"), ...data.map(d => [d.rank, d.row.id_prospect, d.score.toFixed(4), d.rank <= k ? "oui" : "non",
+    d.why.filter(w => w.v > 0).slice(0, 3).map(w => w.text).join(" · "), d.why.filter(w => w.v < 0).slice(0, 3).map(w => w.text).join(" · ")].map(v => q(String(v))).join(";"))].join("\n");
+  try { await navigator.clipboard.writeText(csv); $("copy").textContent = "Liste copiée"; }
+  catch { $("copy").textContent = "Copie impossible ici"; }
+  setTimeout(() => $("copy").textContent = "Copier la liste (CSV)", 2000);
+};
+
+(async () => {
+  try {
+    model = await (await fetch("model.json")).json();
+    scorer = new Scorer(model);
+    const ms = model.metrics.modeles;
+    $("models").innerHTML = Object.entries(ms).map(([n, r]) => `<tr class="${n === model.metrics.modele_retenu ? "best" : ""}"><td>${esc(n)}</td><td class="n">${r.auc_cv_moyenne.toFixed(3).replace(".", ",")}</td><td class="n">${pct(r.signatures_top20)}</td></tr>`).join("");
+    $("lead67").textContent = pct(ms[model.metrics.modele_retenu].signatures_top20) + " des signatures";
+    drawGain();
+    await load(await (await fetch("exemple_prospects.csv")).text(), () => "500 prospects du jeu de test, jamais vus par le modèle.");
+  } catch (e) {
+    $("rows").innerHTML = '<tr><td colspan="5" class="err">Impossible de charger le modèle. Ouvrez la page depuis un serveur web (GitHub Pages par exemple).</td></tr>';
+  }
+})();
+}
+</script>
+</body>
+</html>
