@@ -1,0 +1,144 @@
+{
+  "base": "demo_b2b",
+  "titre": "Leads B2B (démo fictive)",
+  "description": "8 000 leads B2B fictifs (2023-2025) d'un éditeur de logiciel, avec le statut Gagné / Perdu.",
+  "entraine_le": "2026-12-08T05:20:55+00:00",
+  "version_leadscoring": "2.0.0",
+  "python": "3.13.18",
+  "target": "Statut",
+  "positive": [
+    "Gagné"
+  ],
+  "categorical": [
+    "Secteur",
+    "Taille entreprise",
+    "Pays",
+    "Source du lead",
+    "Poste du contact",
+    "Livre blanc téléchargé",
+    "Démo demandée"
+  ],
+  "numeric": [
+    "Visites site",
+    "Pages vues",
+    "Jours depuis dernier échange",
+    "Budget annoncé (k€)",
+    "Score engagement email"
+  ],
+  "categories": {
+    "Secteur": [
+      "BTP",
+      "Finance",
+      "Industrie",
+      "Logiciel",
+      "Retail",
+      "Santé",
+      "Transport",
+      "Éducation"
+    ],
+    "Taille entreprise": [
+      "1-10",
+      "1000+",
+      "11-50",
+      "201-1000",
+      "51-200"
+    ],
+    "Pays": [
+      "Belgique",
+      "Canada",
+      "France",
+      "Maroc",
+      "Suisse"
+    ],
+    "Source du lead": [
+      "Achat de fichier",
+      "LinkedIn Ads",
+      "Recommandation",
+      "Salon",
+      "Site web",
+      "Webinar"
+    ],
+    "Poste du contact": [
+      "Achats",
+      "DSI",
+      "Dirigeant",
+      "Marketing",
+      "Opérationnel",
+      "Stagiaire"
+    ],
+    "Livre blanc téléchargé": [
+      "non",
+      "oui"
+    ],
+    "Démo demandée": [
+      "Non",
+      "Oui"
+    ]
+  },
+  "numeric_ranges": {
+    "Visites site": {
+      "min": 0.0,
+      "max": 11.0,
+      "p01": 0.0,
+      "p99": 8.0
+    },
+    "Pages vues": {
+      "min": 0.0,
+      "max": 50.0,
+      "p01": 0.0,
+      "p99": 35.0
+    },
+    "Jours depuis dernier échange": {
+      "min": 1.0,
+      "max": 364.0,
+      "p01": 5.0,
+      "p99": 361.0
+    },
+    "Budget annoncé (k€)": {
+      "min": 1.0,
+      "max": 558.6,
+      "p01": 2.6230000000000007,
+      "p99": 162.47699999999995
+    },
+    "Score engagement email": {
+      "min": 0.0,
+      "max": 100.0,
+      "p01": 0.0,
+      "p99": 96.0
+    }
+  },
+  "id_column": "Lead ID",
+  "sentinels": {
+    "Jours depuis dernier échange": {
+      "value": -1,
+      "meaning": "Aucun échange avant ce lead"
+    }
+  },
+  "context": [],
+  "aliases": {
+    "Lead ID": [
+      "id",
+      "id_lead",
+      "identifiant"
+    ],
+    "Source du lead": [
+      "source",
+      "canal",
+      "origine"
+    ],
+    "Taille entreprise": [
+      "taille",
+      "effectif"
+    ]
+  },
+  "labels": {
+    "Livre blanc téléchargé": "A téléchargé le livre blanc",
+    "Démo demandée": "A demandé une démo",
+    "Visites site": "Visites sur le site",
+    "Score engagement email": "Engagement email (0-100)"
+  },
+  "value_labels": {},
+  "notes": [
+    "`Date de création` sert à ordonner les données dans le temps : elle n'est pas utilisée comme variable."
+  ]
+}

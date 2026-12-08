@@ -1,0 +1,275 @@
+{
+  "base": "bank_marketing",
+  "titre": "Bank Marketing (UCI)",
+  "description": "Campagnes d'appels d'une banque portugaise pour vendre un dépôt à terme (41 188 appels, 2008-2010).",
+  "entraine_le": "2026-12-08T05:20:46+00:00",
+  "version_leadscoring": "2.0.0",
+  "python": "3.13.18",
+  "target": "y",
+  "positive": [
+    "yes"
+  ],
+  "categorical": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome"
+  ],
+  "numeric": [
+    "age",
+    "pdays",
+    "previous",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ],
+  "categories": {
+    "job": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital": [
+      "divorced",
+      "married",
+      "single",
+      "unknown"
+    ],
+    "education": [
+      "(autre)",
+      "basic.4y",
+      "basic.6y",
+      "basic.9y",
+      "high.school",
+      "professional.course",
+      "university.degree",
+      "unknown"
+    ],
+    "default": [
+      "(autre)",
+      "no",
+      "unknown"
+    ],
+    "housing": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "loan": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "contact": [
+      "cellular",
+      "telephone"
+    ],
+    "month": [
+      "apr",
+      "aug",
+      "dec",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "day_of_week": [
+      "fri",
+      "mon",
+      "thu",
+      "tue",
+      "wed"
+    ],
+    "poutcome": [
+      "failure",
+      "nonexistent",
+      "success"
+    ]
+  },
+  "numeric_ranges": {
+    "age": {
+      "min": 17.0,
+      "max": 98.0,
+      "p01": 23.0,
+      "p99": 71.0
+    },
+    "pdays": {
+      "min": 0.0,
+      "max": 27.0,
+      "p01": 1.0,
+      "p99": 18.0
+    },
+    "previous": {
+      "min": 0.0,
+      "max": 7.0,
+      "p01": 0.0,
+      "p99": 2.0
+    },
+    "emp.var.rate": {
+      "min": -3.4,
+      "max": 1.4,
+      "p01": -3.4,
+      "p99": 1.4
+    },
+    "cons.price.idx": {
+      "min": 92.201,
+      "max": 94.767,
+      "p01": 92.201,
+      "p99": 94.465
+    },
+    "cons.conf.idx": {
+      "min": -50.8,
+      "max": -26.9,
+      "p01": -49.5,
+      "p99": -26.9
+    },
+    "euribor3m": {
+      "min": 0.634,
+      "max": 5.045,
+      "p01": 0.6584800000000001,
+      "p99": 4.968
+    },
+    "nr.employed": {
+      "min": 4963.6,
+      "max": 5228.1,
+      "p01": 4963.6,
+      "p99": 5228.1
+    }
+  },
+  "id_column": null,
+  "sentinels": {
+    "pdays": {
+      "value": 999,
+      "meaning": "Jamais contacté lors d'une campagne précédente"
+    }
+  },
+  "context": [
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ],
+  "aliases": {
+    "age": [
+      "âge",
+      "age_client"
+    ],
+    "job": [
+      "metier",
+      "métier",
+      "profession"
+    ]
+  },
+  "labels": {
+    "age": "Âge",
+    "job": "Métier",
+    "marital": "Situation familiale",
+    "education": "Niveau d'études",
+    "default": "Défaut de crédit",
+    "housing": "Prêt immobilier",
+    "loan": "Prêt personnel",
+    "contact": "Canal de contact",
+    "month": "Mois de l'appel",
+    "day_of_week": "Jour de l'appel",
+    "poutcome": "Résultat de la campagne précédente",
+    "previous": "Nb de contacts avant cette campagne",
+    "pdays": "Jours depuis le dernier contact",
+    "emp.var.rate": "Variation de l'emploi (trimestre)",
+    "cons.price.idx": "Indice des prix à la consommation",
+    "cons.conf.idx": "Confiance des consommateurs",
+    "euribor3m": "Taux Euribor 3 mois",
+    "nr.employed": "Nombre d'employés (indicateur macro)"
+  },
+  "value_labels": {
+    "poutcome": {
+      "success": "succès",
+      "failure": "échec",
+      "nonexistent": "aucune"
+    },
+    "contact": {
+      "cellular": "portable",
+      "telephone": "fixe"
+    },
+    "month": {
+      "jan": "janvier",
+      "feb": "février",
+      "mar": "mars",
+      "apr": "avril",
+      "may": "mai",
+      "jun": "juin",
+      "jul": "juillet",
+      "aug": "août",
+      "sep": "septembre",
+      "oct": "octobre",
+      "nov": "novembre",
+      "dec": "décembre"
+    },
+    "day_of_week": {
+      "mon": "lundi",
+      "tue": "mardi",
+      "wed": "mercredi",
+      "thu": "jeudi",
+      "fri": "vendredi"
+    },
+    "default": {
+      "no": "non",
+      "yes": "oui",
+      "unknown": "inconnu"
+    },
+    "housing": {
+      "no": "non",
+      "yes": "oui",
+      "unknown": "inconnu"
+    },
+    "loan": {
+      "no": "non",
+      "yes": "oui",
+      "unknown": "inconnu"
+    },
+    "job": {
+      "student": "étudiant",
+      "retired": "retraité",
+      "blue-collar": "ouvrier",
+      "admin.": "employé administratif",
+      "technician": "technicien",
+      "services": "services",
+      "management": "cadre",
+      "entrepreneur": "entrepreneur",
+      "self-employed": "indépendant",
+      "housemaid": "employé de maison",
+      "unemployed": "sans emploi",
+      "unknown": "inconnu"
+    },
+    "marital": {
+      "married": "marié(e)",
+      "single": "célibataire",
+      "divorced": "divorcé(e)",
+      "unknown": "inconnu"
+    }
+  },
+  "notes": [
+    "`education` : 1 catégorie(s) rare(s) regroupée(s) dans « (autre) ».",
+    "`default` : 1 catégorie(s) rare(s) regroupée(s) dans « (autre) »."
+  ]
+}

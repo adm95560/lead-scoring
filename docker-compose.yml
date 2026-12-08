@@ -1,0 +1,20 @@
+# docker compose up --build   →  application sur http://localhost:8501, API sur http://localhost:8000/docs
+services:
+  app:
+    build: .
+    command: app
+    ports: ["8501:8501"]
+    volumes:
+      - ./models:/app/models     # les modèles entraînés depuis l'interface sont conservés
+      - ./configs:/app/configs
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: api
+    ports: ["8000:8000"]
+    environment:
+      LEADSCORING_API_KEY: ${LEADSCORING_API_KEY:-}   # à définir dans un fichier .env pour protéger l'API
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped

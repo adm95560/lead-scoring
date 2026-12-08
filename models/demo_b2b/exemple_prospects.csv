@@ -1,0 +1,501 @@
+Lead ID;Secteur;Taille entreprise;Pays;Source du lead;Poste du contact;Visites site;Pages vues;Livre blanc téléchargé;Démo demandée;Jours depuis dernier échange;Budget annoncé (k€);Score engagement email
+LD-05147;Retail;1000+;Suisse;Webinar;Marketing;6;30;oui;Non;-1;9.2;14
+LD-06946;Industrie;1-10;Maroc;Salon;DSI;4;12;non;Non;332;50.7;63
+LD-05099;Retail;1-10;Belgique;Site web;Dirigeant;3;12;non;Non;-1;3.1;51
+LD-01036;Éducation;1-10;France;Achat de fichier;Marketing;5;25;non;Non;329;16.2;41
+LD-07373;BTP;1-10;France;Salon;Marketing;3;15;non;Oui;-1;;42
+LD-01228;Industrie;1-10;Belgique;LinkedIn Ads;Dirigeant;1;3;non;Non;-1;16.4;71
+LD-04341;BTP;11-50;Maroc;Site web;Achats;2;2;non;Non;-1;11.1;69
+LD-02283;BTP;1-10;France;Recommandation;Opérationnel;2;10;oui;Non;226;28.2;28
+LD-00226;Finance;1-10;France;Salon;Achats;4;20;non;Non;213;14.0;28
+LD-06988;Logiciel;201-1000;France;LinkedIn Ads;DSI;2;6;non;Non;-1;;24
+LD-04430;BTP;51-200;France;Site web;Marketing;3;12;oui;Non;-1;38.9;62
+LD-06211;Industrie;11-50;Suisse;Site web;Marketing;2;2;non;Non;87;40.8;77
+LD-01113;Retail;1-10;France;Webinar;Marketing;4;16;non;Non;305;48.0;58
+LD-06116;Transport;201-1000;France;Site web;Opérationnel;6;12;non;Non;-1;34.9;64
+LD-02370;Santé;11-50;Maroc;Salon;Marketing;1;4;oui;Oui;-1;;82
+LD-01898;Industrie;1-10;France;Salon;Dirigeant;5;10;oui;Non;-1;16.2;78
+LD-02492;BTP;11-50;Canada;Site web;Marketing;2;2;non;Non;-1;;53
+LD-06258;Santé;1-10;Canada;Site web;DSI;2;2;non;Non;42;19.3;28
+LD-01596;Santé;51-200;Belgique;LinkedIn Ads;DSI;1;5;oui;Non;-1;24.3;68
+LD-05953;Retail;201-1000;France;Site web;Dirigeant;4;20;non;Non;7;2.7;66
+LD-01868;Retail;11-50;France;Webinar;Achats;7;28;non;Non;-1;38.3;34
+LD-00562;Transport;11-50;Suisse;LinkedIn Ads;Dirigeant;4;8;non;Non;188;57.1;39
+LD-02737;Santé;1-10;Belgique;Webinar;Opérationnel;6;24;non;Non;71;5.5;84
+LD-02117;Industrie;11-50;France;Achat de fichier;Opérationnel;3;12;non;Non;276;;55
+LD-07619;Retail;11-50;France;Achat de fichier;DSI;4;12;non;Non;-1;90.8;42
+LD-05207;Finance;11-50;France;LinkedIn Ads;DSI;4;8;non;Non;118;;17
+LD-06202;Industrie;51-200;France;Site web;DSI;2;10;oui;Non;-1;;49
+LD-06644;Logiciel;1000+;Suisse;Site web;Opérationnel;1;1;non;Non;-1;19.9;43
+LD-03925;Retail;11-50;Belgique;Site web;Opérationnel;2;6;non;Non;-1;69.8;49
+LD-05881;Finance;51-200;Suisse;Achat de fichier;Marketing;6;24;non;Oui;-1;;64
+LD-06056;Retail;201-1000;France;Webinar;Dirigeant;7;21;non;Non;100;33.4;36
+LD-05420;BTP;201-1000;France;LinkedIn Ads;Opérationnel;2;6;non;Non;-1;15.8;19
+LD-06060;Retail;11-50;Belgique;Site web;Dirigeant;2;2;non;Non;-1;18.4;55
+LD-00695;Industrie;1000+;France;LinkedIn Ads;Achats;6;24;non;Non;-1;10.5;17
+LD-03907;Retail;11-50;Maroc;Webinar;Dirigeant;5;5;oui;Non;20;22.1;51
+LD-05686;Retail;51-200;Belgique;LinkedIn Ads;Marketing;4;20;oui;Non;-1;11.6;61
+LD-02569;Logiciel;51-200;France;Achat de fichier;Dirigeant;4;4;non;Non;262;25.0;39
+LD-03347;Santé;201-1000;France;Webinar;Marketing;3;6;oui;Non;-1;19.1;43
+LD-00567;Retail;1000+;Suisse;Achat de fichier;Opérationnel;2;10;non;Oui;-1;113.9;62
+LD-04679;Industrie;51-200;France;Site web;Marketing;3;6;non;Non;-1;;62
+LD-04056;Logiciel;11-50;France;Webinar;Marketing;3;9;oui;Non;-1;18.8;52
+LD-03117;Finance;1-10;France;Site web;Dirigeant;5;5;oui;Non;93;34.6;47
+LD-05217;Éducation;51-200;France;LinkedIn Ads;Opérationnel;5;5;non;Non;16;;50
+LD-05336;BTP;201-1000;France;Webinar;Opérationnel;3;6;non;Non;-1;17.5;39
+LD-01232;Retail;51-200;France;Salon;Marketing;2;4;oui;Non;-1;90.0;30
+LD-01156;Finance;51-200;Canada;Achat de fichier;Dirigeant;2;2;non;Non;-1;;44
+LD-00784;BTP;1-10;France;Achat de fichier;Opérationnel;6;12;non;Non;-1;56.4;45
+LD-06711;Retail;1-10;France;Site web;Marketing;2;6;oui;Non;-1;74.8;69
+LD-04455;Santé;11-50;Suisse;Achat de fichier;Marketing;6;24;non;Non;-1;9.2;50
+LD-07428;Transport;1-10;France;Site web;Marketing;2;10;non;Non;116;10.7;42
+LD-03365;BTP;1-10;France;Site web;DSI;3;12;non;Non;-1;9.1;56
+LD-03987;Industrie;1-10;Belgique;Achat de fichier;Opérationnel;1;2;non;Non;-1;11.3;42
+LD-00655;Retail;1000+;France;Webinar;Achats;4;12;non;Non;-1;;12
+LD-07544;Santé;201-1000;France;Webinar;Marketing;7;7;oui;Non;-1;58.1;56
+LD-05590;Retail;51-200;France;Recommandation;Dirigeant;1;2;oui;Non;-1;9.7;67
+LD-01335;Logiciel;1-10;France;Site web;DSI;2;4;non;Non;-1;;34
+LD-02184;Industrie;1000+;France;LinkedIn Ads;Opérationnel;5;25;oui;Non;90;;59
+LD-07609;Logiciel;11-50;Maroc;Achat de fichier;Marketing;1;1;non;Non;-1;;34
+LD-05679;Logiciel;51-200;Suisse;Achat de fichier;Opérationnel;7;14;non;Oui;167;29.2;45
+LD-05193;Transport;51-200;France;Recommandation;Opérationnel;0;0;non;Non;95;;79
+LD-07371;Retail;51-200;Canada;Site web;Opérationnel;5;5;oui;Non;161;10.0;40
+LD-00975;Finance;1-10;France;Salon;Marketing;3;3;non;Non;212;;49
+LD-00675;Finance;51-200;Belgique;Recommandation;Marketing;4;16;non;Non;-1;16.9;52
+LD-00211;Retail;11-50;France;LinkedIn Ads;Marketing;0;0;oui;Non;-1;4.6;48
+LD-07936;BTP;51-200;Maroc;Recommandation;Opérationnel;4;20;non;Non;-1;36.1;52
+LD-03973;Logiciel;11-50;France;Recommandation;DSI;9;27;oui;Non;48;59.8;37
+LD-03978;Industrie;1-10;Canada;Salon;DSI;2;6;non;Non;-1;22.2;55
+LD-03689;Éducation;51-200;Belgique;Recommandation;Achats;6;30;oui;Non;-1;5.5;26
+LD-04978;Retail;1-10;France;Salon;Dirigeant;3;3;non;Non;-1;177.7;31
+LD-05458;BTP;1000+;France;Site web;DSI;0;0;oui;Non;-1;;60
+LD-03753;Logiciel;201-1000;France;Site web;Opérationnel;2;2;non;Non;283;;78
+LD-02161;Logiciel;1000+;France;Salon;DSI;5;15;oui;Non;13;;63
+LD-00224;Industrie;51-200;France;LinkedIn Ads;Opérationnel;1;1;non;Non;-1;;33
+LD-01430;Retail;1-10;Suisse;Achat de fichier;DSI;0;0;non;Non;99;;72
+LD-04858;Logiciel;201-1000;France;Recommandation;DSI;3;6;non;Oui;-1;17.0;44
+LD-06276;Santé;11-50;France;Salon;DSI;6;12;non;Non;-1;;45
+LD-00204;Logiciel;51-200;France;Webinar;Dirigeant;2;8;non;Oui;154;3.5;57
+LD-06055;Retail;1000+;Maroc;Salon;Marketing;2;2;oui;Non;167;70.9;63
+LD-07960;Santé;1-10;France;Site web;Opérationnel;1;3;oui;Non;356;55.9;56
+LD-05360;Logiciel;11-50;Belgique;LinkedIn Ads;Marketing;4;4;non;Non;-1;22.2;45
+LD-06993;Retail;11-50;France;Site web;Achats;4;4;non;Non;-1;9.4;46
+LD-04664;Retail;11-50;Suisse;Webinar;Achats;5;5;non;Non;-1;;37
+LD-03247;Santé;1-10;France;Achat de fichier;Stagiaire;3;15;non;Non;35;9.5;51
+LD-02469;Transport;51-200;France;Salon;Opérationnel;2;8;oui;Non;-1;;28
+LD-02227;Logiciel;201-1000;Suisse;LinkedIn Ads;Marketing;4;8;non;Non;228;;43
+LD-00009;Industrie;51-200;France;Salon;DSI;4;16;non;Non;35;6.8;0
+LD-04894;Finance;201-1000;France;Site web;DSI;3;15;non;Non;-1;;51
+LD-00073;Industrie;1000+;France;Site web;Dirigeant;2;6;non;Oui;-1;24.4;39
+LD-02210;Logiciel;11-50;France;Salon;Opérationnel;6;12;oui;Oui;343;19.4;49
+LD-04743;Santé;1-10;France;Webinar;Dirigeant;7;35;non;Oui;-1;13.0;72
+LD-05343;Industrie;1-10;Canada;Site web;Stagiaire;4;4;non;Non;316;86.3;74
+LD-02765;Industrie;51-200;Canada;LinkedIn Ads;DSI;5;15;oui;Non;263;;47
+LD-01918;Industrie;11-50;France;LinkedIn Ads;Opérationnel;0;0;non;Non;243;29.3;92
+LD-01946;BTP;51-200;France;Salon;DSI;1;1;non;Oui;181;;73
+LD-01943;Retail;1-10;France;Site web;Dirigeant;2;4;non;Non;-1;105.4;20
+LD-00245;Éducation;1-10;France;Webinar;Opérationnel;8;32;non;Non;104;11.9;0
+LD-03991;Transport;1-10;Canada;Site web;Marketing;4;16;non;Non;15;37.1;61
+LD-03295;Finance;11-50;France;LinkedIn Ads;Stagiaire;3;3;non;Non;215;202.6;25
+LD-00907;BTP;51-200;France;LinkedIn Ads;Opérationnel;2;8;non;Non;-1;12.4;58
+LD-01111;BTP;1-10;France;Salon;Achats;3;9;oui;Non;-1;29.9;34
+LD-07532;Logiciel;51-200;France;Site web;Dirigeant;1;5;oui;Non;315;48.4;61
+LD-07759;BTP;51-200;France;Site web;Dirigeant;3;3;non;Non;38;;7
+LD-06592;Finance;51-200;France;LinkedIn Ads;Opérationnel;3;12;non;Non;-1;52.2;46
+LD-01930;BTP;11-50;Suisse;LinkedIn Ads;Achats;4;20;oui;Non;-1;13.7;28
+LD-02212;Retail;1000+;France;Achat de fichier;Achats;4;20;non;Oui;235;22.2;76
+LD-04417;Finance;1-10;France;Webinar;Stagiaire;6;12;non;Non;-1;16.1;68
+LD-07036;BTP;201-1000;France;Achat de fichier;DSI;1;4;non;Non;-1;;54
+LD-00904;Finance;11-50;Canada;LinkedIn Ads;Opérationnel;3;12;non;Non;-1;71.1;42
+LD-06957;Retail;51-200;Belgique;Salon;Dirigeant;5;20;non;Non;-1;18.0;68
+LD-04485;Industrie;51-200;France;LinkedIn Ads;Achats;3;9;non;Non;-1;42.8;24
+LD-02713;Retail;1-10;France;Webinar;Stagiaire;8;24;oui;Non;-1;52.5;42
+LD-01151;Industrie;1000+;Canada;Achat de fichier;Opérationnel;6;6;non;Non;-1;35.3;71
+LD-03767;Retail;1-10;Suisse;Achat de fichier;Marketing;2;10;non;Non;28;;70
+LD-01650;Transport;51-200;Maroc;Salon;Achats;3;3;non;Non;43;8.9;49
+LD-03497;Retail;201-1000;Suisse;Site web;DSI;6;30;non;Oui;-1;46.7;97
+LD-06393;Logiciel;11-50;France;Recommandation;Marketing;4;12;non;Non;248;8.9;51
+LD-06912;BTP;201-1000;France;Site web;Achats;6;18;oui;Oui;265;22.4;50
+LD-06241;Finance;1-10;Canada;LinkedIn Ads;DSI;1;3;non;Non;220;4.6;50
+LD-02417;Logiciel;11-50;France;Salon;Dirigeant;1;4;non;Non;-1;34.5;70
+LD-03063;Transport;1-10;France;Achat de fichier;Stagiaire;1;5;non;Non;-1;;36
+LD-05682;Santé;11-50;France;Site web;Achats;3;12;non;Non;-1;;53
+LD-00992;Santé;11-50;France;Site web;Opérationnel;3;3;non;Non;-1;10.4;81
+LD-02234;Logiciel;1-10;France;LinkedIn Ads;Marketing;7;21;non;Non;167;17.3;52
+LD-00793;Santé;51-200;France;Salon;Opérationnel;3;6;oui;Non;170;21.8;63
+LD-04204;Transport;51-200;Suisse;LinkedIn Ads;Achats;4;16;oui;Non;84;8.7;97
+LD-00922;Retail;201-1000;France;LinkedIn Ads;DSI;3;15;non;Non;-1;24.3;74
+LD-06779;Industrie;11-50;Suisse;Site web;Opérationnel;2;4;non;Oui;245;;49
+LD-05126;Santé;1-10;France;Salon;Marketing;0;0;non;Non;358;17.0;46
+LD-06613;Logiciel;1-10;Maroc;Webinar;Dirigeant;5;10;non;Non;-1;12.4;51
+LD-07711;Santé;51-200;France;Webinar;Achats;4;20;oui;Non;37;;84
+LD-03225;Transport;201-1000;Belgique;Achat de fichier;Achats;5;10;non;Non;-1;15.1;47
+LD-05763;Santé;11-50;France;Achat de fichier;Dirigeant;1;1;non;Non;-1;6.0;18
+LD-07693;Industrie;51-200;France;Salon;Stagiaire;6;30;non;Non;310;;21
+LD-07943;Industrie;1-10;France;Site web;Marketing;1;2;oui;Oui;-1;77.6;55
+LD-02682;Éducation;201-1000;France;Site web;Marketing;4;12;non;Non;-1;78.3;52
+LD-03720;Logiciel;11-50;Suisse;Achat de fichier;Marketing;1;3;non;Non;-1;25.6;26
+LD-07248;Finance;11-50;Canada;Achat de fichier;Achats;4;20;non;Non;-1;;72
+LD-00216;Éducation;11-50;France;Site web;Marketing;2;10;non;Non;-1;8.9;53
+LD-07844;Transport;1-10;France;Site web;Dirigeant;1;2;non;Non;221;9.4;32
+LD-06984;Retail;1-10;Belgique;Achat de fichier;Dirigeant;3;9;non;Non;91;19.5;58
+LD-02223;Logiciel;1000+;France;Salon;Marketing;2;2;non;Non;-1;;67
+LD-00976;Finance;51-200;France;Achat de fichier;Achats;1;4;non;Non;61;10.8;31
+LD-01670;Transport;1000+;France;Recommandation;Dirigeant;2;8;non;Non;170;5.2;56
+LD-00489;Industrie;1-10;France;Recommandation;DSI;3;6;non;Non;127;4.9;46
+LD-03427;Finance;1-10;France;Site web;Marketing;3;3;non;Non;-1;32.3;57
+LD-01376;Finance;1-10;Belgique;LinkedIn Ads;Marketing;2;2;non;Non;-1;11.9;40
+LD-01289;BTP;201-1000;France;Site web;Dirigeant;1;3;non;Non;89;;60
+LD-01669;Logiciel;11-50;France;LinkedIn Ads;Achats;4;16;non;Non;338;;10
+LD-05409;Logiciel;51-200;France;Salon;Opérationnel;2;4;oui;Non;-1;;51
+LD-01517;Transport;11-50;Belgique;LinkedIn Ads;DSI;1;3;oui;Oui;277;28.5;58
+LD-01109;BTP;11-50;Canada;Webinar;Dirigeant;4;16;non;Non;129;;31
+LD-01974;Logiciel;11-50;France;Achat de fichier;Achats;1;4;non;Non;-1;11.4;77
+LD-06627;Transport;201-1000;France;Salon;Marketing;1;4;non;Non;282;6.7;27
+LD-02379;Finance;201-1000;France;Recommandation;Opérationnel;2;2;non;Non;-1;48.1;49
+LD-01587;Transport;201-1000;France;Webinar;Marketing;3;15;non;Non;184;54.4;68
+LD-05062;Transport;11-50;Suisse;LinkedIn Ads;Opérationnel;2;4;non;Oui;-1;18.0;49
+LD-03134;Finance;11-50;France;Achat de fichier;Opérationnel;3;9;oui;Non;-1;64.8;6
+LD-05576;Logiciel;1-10;Canada;Achat de fichier;Dirigeant;3;6;oui;Non;-1;;0
+LD-02898;Santé;51-200;France;Site web;Marketing;5;5;non;Oui;-1;;71
+LD-05813;Santé;51-200;Belgique;Site web;Dirigeant;4;4;non;Non;20;9.0;34
+LD-03069;Finance;11-50;France;Achat de fichier;Marketing;2;6;non;Non;-1;;65
+LD-05440;Logiciel;51-200;France;Salon;Dirigeant;5;5;non;Non;-1;;42
+LD-07823;Industrie;1000+;Belgique;Site web;Opérationnel;0;0;non;Non;149;;62
+LD-05697;Finance;201-1000;France;Site web;Opérationnel;3;12;non;Non;-1;52.9;19
+LD-00633;Logiciel;201-1000;Belgique;Salon;Marketing;6;18;oui;Non;22;7.3;34
+LD-05350;Finance;201-1000;France;Site web;Achats;4;8;non;Oui;289;10.4;56
+LD-04843;Retail;51-200;France;Site web;Achats;4;16;non;Non;-1;;51
+LD-01462;Logiciel;11-50;Maroc;LinkedIn Ads;Dirigeant;5;20;non;Non;-1;;20
+LD-06529;Logiciel;1-10;Belgique;Site web;Achats;1;4;non;Non;227;15.2;76
+LD-02816;Transport;1000+;France;Salon;Stagiaire;7;21;non;Non;303;115.1;36
+LD-07790;Finance;51-200;Canada;Salon;Achats;4;8;oui;Non;228;27.7;100
+LD-01337;Logiciel;11-50;France;Salon;DSI;7;28;non;Oui;-1;6.9;72
+LD-07751;Finance;11-50;France;Recommandation;Marketing;3;3;non;Non;319;18.9;58
+LD-02200;Industrie;201-1000;Canada;LinkedIn Ads;DSI;5;5;non;Non;-1;;64
+LD-05552;Logiciel;11-50;France;Achat de fichier;Opérationnel;2;2;non;Non;-1;29.6;30
+LD-05296;Industrie;51-200;Belgique;Site web;Opérationnel;0;0;non;Non;168;;28
+LD-07827;Industrie;51-200;France;Site web;Opérationnel;1;2;oui;Non;287;28.1;44
+LD-06553;Finance;11-50;Belgique;Site web;Opérationnel;3;6;oui;Non;294;;63
+LD-05025;Logiciel;11-50;Maroc;Site web;DSI;5;20;non;Oui;255;;43
+LD-06979;Logiciel;11-50;France;Webinar;Dirigeant;7;14;non;Non;-1;83.4;31
+LD-05606;Industrie;11-50;France;Salon;Dirigeant;2;4;non;Non;353;;40
+LD-07877;Logiciel;11-50;France;Recommandation;Dirigeant;4;8;non;Non;89;10.9;49
+LD-02981;Éducation;11-50;Belgique;Site web;Achats;5;25;non;Non;283;;11
+LD-01990;Industrie;1000+;France;Achat de fichier;Marketing;3;9;non;Non;-1;;22
+LD-05706;Retail;11-50;France;Achat de fichier;Dirigeant;3;9;non;Non;-1;;36
+LD-00090;Santé;1-10;France;LinkedIn Ads;Dirigeant;1;5;non;Non;-1;11.6;37
+LD-05384;Finance;51-200;France;Salon;Opérationnel;4;16;non;Non;226;;30
+LD-05647;Logiciel;11-50;Canada;Site web;Stagiaire;4;20;non;Non;289;;37
+LD-03438;Industrie;11-50;Suisse;Achat de fichier;DSI;2;2;oui;Non;-1;38.9;90
+LD-03019;Industrie;1-10;France;Site web;DSI;3;12;non;Non;105;7.5;63
+LD-02745;Transport;1000+;Canada;Salon;DSI;2;8;oui;Non;262;;50
+LD-01047;Logiciel;51-200;France;Salon;Stagiaire;2;10;non;Non;-1;8.2;81
+LD-03219;Industrie;11-50;Suisse;LinkedIn Ads;Opérationnel;5;25;non;Non;173;33.3;50
+LD-07862;Logiciel;51-200;France;Salon;Dirigeant;2;6;non;Non;-1;18.4;43
+LD-07621;Industrie;1-10;France;LinkedIn Ads;Marketing;3;12;non;Non;193;;31
+LD-07718;Santé;11-50;Suisse;Webinar;Opérationnel;5;25;oui;Non;-1;;54
+LD-07021;Santé;11-50;Suisse;Site web;Marketing;3;6;non;Non;150;11.9;57
+LD-04063;Logiciel;51-200;France;Webinar;Dirigeant;6;12;non;Non;6;62.9;40
+LD-05961;Logiciel;51-200;France;Site web;DSI;5;20;non;Non;-1;114.7;49
+LD-00953;Santé;51-200;France;LinkedIn Ads;Opérationnel;3;3;non;Non;356;;47
+LD-07786;Retail;201-1000;France;LinkedIn Ads;Achats;2;8;non;Non;322;;49
+LD-02599;Transport;1-10;Belgique;Achat de fichier;Marketing;1;5;oui;Non;147;5.6;46
+LD-02400;Industrie;51-200;Belgique;LinkedIn Ads;Dirigeant;1;5;non;Non;-1;;50
+LD-05622;Transport;201-1000;France;Site web;Dirigeant;3;9;non;Non;-1;20.2;70
+LD-02092;Logiciel;1-10;France;Site web;Achats;6;6;non;Oui;345;;55
+LD-04368;Logiciel;11-50;France;Webinar;Opérationnel;8;8;non;Non;-1;12.7;30
+LD-03408;Logiciel;11-50;France;Site web;Dirigeant;3;15;non;Non;-1;46.9;49
+LD-01252;Finance;11-50;France;Achat de fichier;DSI;7;35;oui;Non;321;12.7;85
+LD-07210;Industrie;51-200;Suisse;Achat de fichier;Marketing;2;4;non;Non;-1;12.0;62
+LD-07066;Logiciel;51-200;Canada;Salon;Marketing;1;1;non;Non;-1;;43
+LD-07835;Éducation;11-50;Maroc;Achat de fichier;Opérationnel;2;6;non;Non;-1;;38
+LD-00415;Finance;1-10;Belgique;Site web;Marketing;0;0;oui;Non;-1;;62
+LD-05991;Transport;11-50;France;Achat de fichier;DSI;5;10;non;Non;7;12.7;51
+LD-04403;Retail;1-10;France;Site web;Opérationnel;1;3;non;Non;-1;25.1;30
+LD-02456;Industrie;11-50;Belgique;Salon;Opérationnel;4;20;oui;Non;-1;39.6;16
+LD-06267;Finance;11-50;France;Site web;DSI;4;8;oui;Non;8;;86
+LD-02482;Logiciel;51-200;France;Site web;Opérationnel;1;2;oui;Non;-1;;61
+LD-05136;Transport;201-1000;France;Achat de fichier;Opérationnel;0;0;non;Non;-1;19.1;26
+LD-06570;Industrie;1-10;France;LinkedIn Ads;Dirigeant;1;2;non;Non;-1;148.1;49
+LD-01593;Logiciel;1-10;France;Site web;Marketing;3;12;non;Non;16;;46
+LD-07894;Finance;201-1000;Belgique;Site web;Dirigeant;1;3;non;Non;-1;10.7;27
+LD-05992;Industrie;11-50;France;Achat de fichier;Marketing;3;9;oui;Non;-1;;57
+LD-05105;Santé;1-10;France;Salon;Dirigeant;3;9;non;Non;-1;;38
+LD-07957;Industrie;51-200;France;Webinar;Marketing;4;16;non;Non;126;3.1;36
+LD-04670;Santé;11-50;France;Site web;Dirigeant;0;0;oui;Non;-1;12.0;49
+LD-01513;Industrie;1-10;Maroc;Site web;Marketing;3;6;non;Non;-1;173.6;66
+LD-05637;Santé;11-50;France;Site web;Dirigeant;4;16;oui;Non;-1;;60
+LD-05586;Logiciel;1-10;France;LinkedIn Ads;Achats;5;5;non;Non;-1;34.6;37
+LD-04544;BTP;1-10;Canada;LinkedIn Ads;Opérationnel;2;6;oui;Non;-1;;52
+LD-00917;Industrie;1-10;Belgique;Achat de fichier;Opérationnel;3;3;non;Non;-1;;69
+LD-03239;Industrie;1-10;Suisse;Achat de fichier;Marketing;1;1;non;Non;279;15.3;42
+LD-03617;Finance;201-1000;Maroc;Site web;Marketing;3;3;non;Non;61;9.6;53
+LD-06051;Finance;1-10;Canada;Salon;DSI;5;5;non;Non;-1;22.1;17
+LD-00050;BTP;11-50;France;Webinar;Opérationnel;3;12;oui;Non;92;16.1;51
+LD-05905;Transport;201-1000;France;Webinar;Dirigeant;5;20;oui;Non;-1;;38
+LD-05530;Industrie;201-1000;France;Site web;Dirigeant;3;15;non;Oui;204;32.9;54
+LD-04358;Logiciel;1000+;Maroc;Achat de fichier;DSI;4;20;non;Non;285;;34
+LD-06265;Transport;11-50;Canada;Achat de fichier;Dirigeant;3;3;oui;Non;-1;;91
+LD-06487;Finance;11-50;Suisse;LinkedIn Ads;Marketing;0;0;non;Non;-1;11.9;65
+LD-00392;Transport;1-10;France;Webinar;Marketing;3;6;non;Non;-1;;35
+LD-07206;Éducation;1-10;Suisse;Site web;Opérationnel;2;2;non;Non;-1;41.1;0
+LD-01607;BTP;51-200;Canada;Webinar;Achats;10;10;non;Non;169;;76
+LD-05941;Logiciel;51-200;France;Webinar;Marketing;8;16;non;Non;-1;44.0;57
+LD-04090;Retail;201-1000;France;LinkedIn Ads;Marketing;1;3;non;Non;-1;20.3;60
+LD-01205;Éducation;11-50;France;Recommandation;Dirigeant;2;6;non;Non;76;;71
+LD-00817;Transport;1-10;France;Achat de fichier;Dirigeant;7;35;non;Oui;85;24.5;72
+LD-01500;Retail;11-50;France;Webinar;Achats;5;20;oui;Oui;33;8.7;67
+LD-07694;Finance;51-200;Maroc;Site web;Dirigeant;2;8;non;Non;150;18.0;20
+LD-06212;Logiciel;1-10;France;Site web;Achats;1;5;non;Non;116;;67
+LD-07362;BTP;11-50;Belgique;Achat de fichier;Opérationnel;3;15;non;Non;273;;39
+LD-01452;Transport;51-200;Belgique;LinkedIn Ads;Achats;2;10;non;Non;-1;;53
+LD-04194;Transport;1-10;France;LinkedIn Ads;Opérationnel;1;2;oui;Non;202;16.8;41
+LD-06523;Transport;51-200;France;Achat de fichier;Stagiaire;4;20;oui;Non;-1;6.5;55
+LD-05608;Retail;11-50;Canada;Recommandation;Dirigeant;3;3;non;Non;13;19.5;64
+LD-02680;Logiciel;51-200;Belgique;Achat de fichier;Opérationnel;2;8;non;Non;-1;9.5;35
+LD-01710;BTP;1000+;France;LinkedIn Ads;DSI;3;15;non;Non;-1;61.8;63
+LD-03049;Éducation;11-50;Canada;Achat de fichier;DSI;2;2;non;Non;107;15.7;81
+LD-03487;Logiciel;1000+;France;Achat de fichier;Opérationnel;3;6;non;Non;304;;10
+LD-00615;Industrie;1-10;France;Webinar;Marketing;8;16;non;Non;-1;15.5;75
+LD-00643;BTP;201-1000;Belgique;LinkedIn Ads;Achats;3;3;non;Non;-1;38.0;34
+LD-00854;Transport;201-1000;France;Site web;Stagiaire;5;5;oui;Non;256;;53
+LD-07251;Logiciel;1-10;France;Site web;Opérationnel;3;9;non;Non;-1;7.6;68
+LD-07307;Logiciel;1-10;Belgique;LinkedIn Ads;Dirigeant;6;6;non;Non;150;35.9;81
+LD-00258;Logiciel;201-1000;France;Salon;Dirigeant;0;0;oui;Oui;147;32.1;42
+LD-04922;Logiciel;51-200;France;Achat de fichier;DSI;5;25;oui;Non;-1;;52
+LD-00826;Finance;11-50;France;Site web;Marketing;2;8;oui;Non;-1;14.8;66
+LD-04441;Industrie;1-10;France;Webinar;Dirigeant;7;28;non;Non;-1;;16
+LD-00135;Logiciel;11-50;France;Achat de fichier;Dirigeant;5;20;non;Non;-1;44.2;61
+LD-00494;Finance;51-200;Belgique;LinkedIn Ads;Dirigeant;6;24;non;Non;340;41.7;73
+LD-07226;Logiciel;11-50;France;Webinar;Opérationnel;7;21;oui;Non;-1;67.3;100
+LD-04184;Industrie;51-200;France;Achat de fichier;Achats;3;6;non;Oui;245;17.1;29
+LD-02578;Industrie;1000+;France;Site web;DSI;6;24;oui;Non;-1;20.3;17
+LD-03697;BTP;201-1000;France;Recommandation;Achats;4;12;oui;Non;-1;;35
+LD-06807;Retail;201-1000;Belgique;LinkedIn Ads;DSI;3;15;non;Oui;-1;;45
+LD-00970;Logiciel;51-200;France;Achat de fichier;Dirigeant;1;1;non;Non;-1;;50
+LD-05775;Éducation;11-50;France;LinkedIn Ads;Opérationnel;1;3;non;Non;125;8.2;67
+LD-02640;Logiciel;11-50;France;Site web;Dirigeant;4;20;oui;Non;270;;41
+LD-03031;Retail;51-200;France;Site web;DSI;5;25;oui;Non;-1;12.9;46
+LD-06131;Santé;1-10;Suisse;Achat de fichier;Dirigeant;4;16;non;Non;144;61.2;51
+LD-05778;Retail;1-10;Canada;Salon;Marketing;2;10;non;Non;-1;;35
+LD-02555;Éducation;11-50;France;Site web;Marketing;3;3;non;Non;-1;7.2;45
+LD-04162;Retail;1-10;France;Site web;Achats;3;15;non;Non;-1;54.9;75
+LD-07482;Finance;1-10;Maroc;Site web;Dirigeant;1;4;non;Non;203;10.0;6
+LD-04826;Finance;1-10;Maroc;Recommandation;Stagiaire;3;3;non;Non;-1;;50
+LD-00641;Logiciel;51-200;France;Site web;Marketing;3;12;non;Non;-1;;33
+LD-03944;Retail;1-10;Suisse;Achat de fichier;Achats;1;5;non;Non;-1;7.9;62
+LD-03532;Santé;11-50;France;Webinar;Stagiaire;3;15;non;Non;-1;28.7;81
+LD-00167;Logiciel;11-50;Canada;LinkedIn Ads;Achats;3;3;non;Non;290;;59
+LD-02815;Retail;11-50;France;Site web;DSI;0;0;oui;Non;102;;77
+LD-04616;BTP;51-200;France;Site web;Opérationnel;3;6;non;Non;-1;28.9;66
+LD-02934;Éducation;201-1000;Belgique;Salon;Opérationnel;2;6;oui;Non;-1;;70
+LD-05999;Transport;1-10;Canada;Site web;DSI;3;6;non;Non;-1;19.9;33
+LD-06787;Finance;1-10;Canada;Recommandation;DSI;1;3;non;Oui;-1;;77
+LD-03881;Santé;11-50;France;Salon;Achats;4;12;non;Non;52;23.8;51
+LD-00228;Industrie;1000+;France;LinkedIn Ads;Opérationnel;1;2;non;Non;-1;;39
+LD-07769;Logiciel;51-200;France;Site web;Dirigeant;3;12;non;Non;7;6.7;48
+LD-02111;Santé;1-10;Belgique;Salon;Marketing;2;8;oui;Non;-1;24.2;55
+LD-00823;Santé;51-200;France;Site web;Opérationnel;2;4;non;Non;287;28.7;46
+LD-07927;Éducation;1000+;France;Site web;Marketing;3;15;non;Non;-1;;58
+LD-02256;Finance;11-50;France;Recommandation;Opérationnel;1;1;non;Non;249;;23
+LD-07534;Logiciel;201-1000;France;Site web;DSI;2;8;non;Non;238;30.6;23
+LD-04636;Industrie;11-50;Belgique;LinkedIn Ads;Stagiaire;1;2;non;Non;52;;31
+LD-04072;Santé;11-50;France;Site web;Dirigeant;1;1;non;Non;215;6.4;21
+LD-06366;Logiciel;11-50;Canada;Webinar;Stagiaire;3;9;oui;Non;308;9.0;90
+LD-01804;Industrie;51-200;Canada;Recommandation;DSI;5;5;non;Non;-1;11.1;19
+LD-04393;Logiciel;201-1000;Maroc;Recommandation;Opérationnel;1;5;oui;Non;-1;;35
+LD-06352;Finance;11-50;Belgique;LinkedIn Ads;Dirigeant;2;10;non;Non;-1;16.8;41
+LD-01446;Retail;1-10;France;LinkedIn Ads;Opérationnel;2;10;non;Non;-1;14.9;51
+LD-02488;Transport;201-1000;Belgique;Achat de fichier;Opérationnel;3;9;non;Non;274;;26
+LD-00632;Finance;51-200;Belgique;LinkedIn Ads;DSI;2;6;oui;Non;-1;6.8;71
+LD-03624;Éducation;51-200;France;Achat de fichier;Opérationnel;2;6;non;Non;313;;39
+LD-05331;Éducation;51-200;France;Salon;Achats;6;30;non;Non;359;13.0;49
+LD-00845;BTP;11-50;France;Webinar;Opérationnel;7;7;non;Non;-1;10.4;56
+LD-07585;Logiciel;1-10;Suisse;LinkedIn Ads;Marketing;4;8;non;Non;-1;4.5;41
+LD-04822;Logiciel;11-50;Canada;Site web;DSI;2;8;oui;Non;108;33.1;64
+LD-07207;BTP;1-10;France;Site web;Achats;2;10;non;Non;246;17.4;74
+LD-05868;Industrie;11-50;Canada;Achat de fichier;Dirigeant;0;0;non;Non;136;33.6;21
+LD-04477;Industrie;51-200;France;Salon;Opérationnel;2;10;non;Non;326;;55
+LD-00049;Industrie;201-1000;France;Recommandation;Achats;3;3;non;Non;-1;27.6;39
+LD-03545;BTP;51-200;France;Achat de fichier;Dirigeant;3;3;oui;Non;137;53.4;31
+LD-07350;Industrie;1-10;Belgique;LinkedIn Ads;Stagiaire;5;20;non;Oui;-1;6.5;83
+LD-01952;Retail;51-200;Suisse;LinkedIn Ads;Opérationnel;0;0;non;Non;36;33.6;18
+LD-00969;Retail;11-50;France;Webinar;Opérationnel;4;20;non;Non;-1;7.2;84
+LD-07096;Retail;11-50;France;Webinar;Stagiaire;5;5;non;Oui;-1;7.1;44
+LD-01695;Transport;51-200;France;LinkedIn Ads;Dirigeant;1;4;non;Non;-1;;67
+LD-02029;Retail;51-200;France;Site web;Marketing;1;3;oui;Non;276;;31
+LD-04623;Transport;11-50;Suisse;Site web;Achats;3;9;oui;Non;-1;28.5;33
+LD-03395;Retail;51-200;France;Webinar;Stagiaire;4;8;non;Non;-1;82.6;40
+LD-05320;Logiciel;51-200;Belgique;Site web;DSI;3;12;oui;Non;360;13.1;49
+LD-00021;Finance;51-200;France;LinkedIn Ads;Marketing;4;16;non;Non;351;;63
+LD-01931;Retail;1-10;Maroc;Site web;Marketing;2;6;non;Non;203;23.2;54
+LD-02140;Industrie;11-50;Maroc;Recommandation;Marketing;2;10;non;Non;-1;22.2;67
+LD-02179;Industrie;11-50;France;Webinar;DSI;4;12;non;Non;136;;24
+LD-06447;Retail;1-10;Canada;Site web;Marketing;3;3;non;Non;-1;;41
+LD-01682;Industrie;1000+;France;LinkedIn Ads;Opérationnel;3;9;non;Non;-1;22.4;33
+LD-02764;Retail;1000+;France;Site web;Dirigeant;5;5;non;Non;-1;73.1;47
+LD-00999;Transport;51-200;France;Achat de fichier;Opérationnel;4;16;non;Non;108;37.9;44
+LD-07481;Éducation;1-10;Belgique;Webinar;Opérationnel;5;15;non;Non;-1;11.7;24
+LD-02384;Retail;11-50;France;Achat de fichier;Marketing;3;6;oui;Non;286;14.5;85
+LD-03960;Transport;11-50;France;Recommandation;Achats;1;4;non;Non;44;109.5;43
+LD-06203;Éducation;1-10;France;Salon;Achats;4;12;non;Non;77;;26
+LD-06735;Transport;1-10;France;LinkedIn Ads;Marketing;5;5;oui;Non;-1;12.4;72
+LD-03376;Transport;1-10;France;Achat de fichier;Opérationnel;4;8;oui;Non;336;18.0;75
+LD-05027;Logiciel;1-10;Suisse;Salon;Opérationnel;1;1;oui;Non;355;;100
+LD-01149;Logiciel;51-200;France;Site web;Stagiaire;5;20;non;Non;113;9.3;48
+LD-01379;BTP;1000+;France;Recommandation;Opérationnel;2;2;non;Non;184;;41
+LD-06797;Santé;11-50;France;Site web;Dirigeant;2;2;non;Non;130;;20
+LD-05793;Finance;11-50;Canada;Salon;DSI;2;8;non;Non;20;21.3;39
+LD-03663;Industrie;1-10;France;Webinar;Dirigeant;2;4;non;Non;82;19.4;69
+LD-00611;Finance;1-10;France;Webinar;Dirigeant;5;10;non;Non;343;14.9;52
+LD-03363;Logiciel;1-10;Belgique;LinkedIn Ads;Opérationnel;5;5;non;Non;-1;;57
+LD-02062;Industrie;201-1000;Belgique;Site web;Marketing;6;18;oui;Non;-1;;56
+LD-06480;Retail;51-200;Belgique;Webinar;Dirigeant;5;15;non;Non;249;2.4;29
+LD-00479;BTP;1-10;Canada;Achat de fichier;DSI;2;2;non;Oui;239;2.1;56
+LD-05227;Industrie;1000+;France;Site web;Opérationnel;3;6;non;Non;47;;40
+LD-03006;Santé;1-10;France;Site web;Opérationnel;2;6;non;Non;-1;;34
+LD-02106;Logiciel;201-1000;Maroc;LinkedIn Ads;DSI;1;5;oui;Non;186;;63
+LD-00800;Logiciel;51-200;Maroc;LinkedIn Ads;Opérationnel;1;3;oui;Non;-1;14.8;46
+LD-03781;BTP;1000+;France;Salon;Opérationnel;2;6;non;Non;247;11.5;47
+LD-03916;Finance;11-50;France;Webinar;Opérationnel;4;20;non;Non;75;54.7;26
+LD-05923;Éducation;201-1000;France;Salon;Opérationnel;2;10;non;Non;304;39.0;53
+LD-01697;Finance;1-10;France;Site web;Opérationnel;3;9;non;Non;-1;;74
+LD-01920;Industrie;11-50;France;Site web;Dirigeant;2;8;non;Non;-1;;40
+LD-07402;Finance;51-200;Canada;LinkedIn Ads;Achats;1;5;non;Non;-1;;38
+LD-05397;Retail;1-10;Belgique;Site web;Opérationnel;5;5;oui;Non;18;;64
+LD-07863;Logiciel;11-50;Belgique;Achat de fichier;Achats;2;10;non;Non;-1;20.2;37
+LD-00171;Logiciel;1000+;France;Webinar;Opérationnel;3;12;non;Non;30;25.8;11
+LD-06923;Santé;11-50;France;Achat de fichier;Marketing;1;2;non;Non;127;6.1;94
+LD-07168;Éducation;51-200;Suisse;Site web;DSI;3;3;non;Non;-1;30.6;60
+LD-03453;Industrie;201-1000;Suisse;Salon;Marketing;5;5;oui;Non;-1;19.3;55
+LD-02272;Industrie;51-200;France;Salon;DSI;4;8;non;Non;-1;;64
+LD-06754;Industrie;201-1000;Canada;Salon;Opérationnel;1;5;non;Non;340;7.7;44
+LD-00998;Éducation;201-1000;France;Site web;DSI;7;7;non;Non;217;;72
+LD-01434;Santé;201-1000;France;Site web;Dirigeant;1;3;non;Non;-1;;28
+LD-04502;Logiciel;201-1000;Maroc;Recommandation;Dirigeant;2;4;non;Non;206;10.1;42
+LD-01325;Retail;51-200;France;LinkedIn Ads;Dirigeant;1;5;non;Non;41;19.4;83
+LD-03511;Santé;11-50;France;Site web;Opérationnel;4;12;non;Non;-1;22.3;34
+LD-00016;Finance;51-200;France;Site web;DSI;0;0;oui;Non;-1;7.6;27
+LD-04428;Retail;1-10;France;Site web;DSI;2;10;oui;Non;241;5.2;62
+LD-05981;Retail;201-1000;France;Webinar;Dirigeant;6;6;non;Oui;350;63.2;17
+LD-01494;Santé;1-10;Suisse;Site web;Dirigeant;4;8;non;Non;350;46.9;78
+LD-03477;BTP;1-10;Belgique;Recommandation;Marketing;3;3;non;Non;-1;11.2;73
+LD-06960;Logiciel;51-200;France;Webinar;Dirigeant;4;4;non;Non;-1;54.9;39
+LD-02906;Logiciel;201-1000;Suisse;LinkedIn Ads;Marketing;6;18;non;Non;-1;;92
+LD-03968;Retail;11-50;France;Achat de fichier;Opérationnel;2;8;oui;Oui;288;25.7;93
+LD-01026;Logiciel;201-1000;France;Webinar;Stagiaire;2;6;non;Non;-1;10.6;29
+LD-03249;Éducation;11-50;Maroc;Site web;Achats;6;6;oui;Oui;288;48.7;57
+LD-03945;Finance;51-200;France;LinkedIn Ads;Marketing;3;6;non;Non;-1;41.8;23
+LD-00451;Finance;1-10;France;LinkedIn Ads;Dirigeant;4;12;non;Non;107;18.4;73
+LD-03146;Industrie;1-10;France;Webinar;DSI;7;35;oui;Non;104;3.4;41
+LD-00198;Industrie;11-50;France;Salon;Opérationnel;5;10;non;Non;-1;;36
+LD-07193;Finance;11-50;France;Salon;Opérationnel;2;4;non;Non;159;28.7;94
+LD-03311;Logiciel;1-10;Canada;LinkedIn Ads;Opérationnel;3;15;non;Non;-1;52.4;58
+LD-02556;Logiciel;201-1000;France;Achat de fichier;DSI;3;6;non;Non;303;;18
+LD-07897;Industrie;11-50;France;Salon;Opérationnel;3;3;non;Non;-1;50.4;48
+LD-06668;Santé;201-1000;Maroc;Webinar;Dirigeant;5;15;non;Oui;199;36.4;46
+LD-07360;Éducation;1-10;Maroc;Webinar;Opérationnel;4;4;non;Non;-1;28.1;51
+LD-01680;Industrie;51-200;France;Webinar;Marketing;6;30;non;Non;-1;;16
+LD-05327;Retail;1-10;France;Salon;Achats;3;6;non;Non;238;20.8;49
+LD-04892;BTP;1-10;France;Site web;Achats;2;6;non;Non;-1;;48
+LD-00531;Finance;11-50;Maroc;LinkedIn Ads;DSI;3;15;oui;Non;-1;;50
+LD-00273;BTP;11-50;France;LinkedIn Ads;Dirigeant;3;9;oui;Non;324;7.4;54
+LD-07979;BTP;51-200;Belgique;LinkedIn Ads;Marketing;3;3;non;Non;-1;11.2;33
+LD-06858;Santé;1-10;France;Salon;Opérationnel;3;9;oui;Non;47;17.3;22
+LD-06848;Transport;11-50;France;Site web;Opérationnel;2;4;non;Non;-1;;33
+LD-07195;Éducation;11-50;France;Site web;Opérationnel;5;20;non;Non;-1;8.6;71
+LD-02806;Industrie;1-10;Canada;Site web;Dirigeant;2;8;oui;Non;-1;24.4;59
+LD-02066;Finance;51-200;France;Salon;Stagiaire;1;1;non;Non;267;;28
+LD-04330;Logiciel;51-200;France;Salon;Dirigeant;5;20;non;Non;-1;39.8;28
+LD-02011;Transport;1-10;France;Webinar;Opérationnel;6;30;non;Non;-1;;47
+LD-01152;Transport;1-10;Canada;Site web;Dirigeant;3;6;non;Non;-1;39.2;88
+LD-04143;Éducation;1-10;France;Salon;DSI;2;4;non;Non;260;37.8;13
+LD-01052;Retail;51-200;France;Webinar;Marketing;8;32;non;Non;131;15.4;59
+LD-02203;Retail;1-10;Maroc;Site web;Opérationnel;3;15;non;Non;269;35.9;52
+LD-07355;Logiciel;51-200;France;Salon;Marketing;1;5;non;Non;-1;43.3;28
+LD-07257;Logiciel;1-10;France;Salon;Opérationnel;6;30;non;Oui;-1;8.2;32
+LD-04600;Finance;51-200;Suisse;Site web;Opérationnel;2;8;non;Non;309;7.1;71
+LD-07668;Éducation;11-50;Maroc;LinkedIn Ads;Marketing;2;6;non;Non;360;;15
+LD-05802;Retail;11-50;France;Site web;Achats;2;4;oui;Non;71;14.5;75
+LD-02926;Finance;1-10;France;Site web;Dirigeant;1;1;non;Oui;-1;;47
+LD-02311;Logiciel;1-10;France;Achat de fichier;Dirigeant;4;20;oui;Non;95;;58
+LD-03120;Finance;11-50;France;Webinar;DSI;5;10;oui;Non;-1;19.8;79
+LD-05613;Transport;201-1000;France;Salon;DSI;2;8;non;Non;268;9.5;40
+LD-00208;BTP;201-1000;France;LinkedIn Ads;Opérationnel;0;0;non;Non;-1;8.0;38
+LD-05705;Éducation;1-10;Suisse;Site web;Achats;4;4;oui;Non;-1;;50
+LD-00927;Logiciel;11-50;France;LinkedIn Ads;Dirigeant;2;2;non;Non;109;;67
+LD-05008;Santé;51-200;Canada;Site web;Opérationnel;5;5;non;Oui;348;279.5;26
+LD-05098;Finance;11-50;France;Salon;Marketing;1;2;non;Non;353;17.6;64
+LD-07600;Transport;11-50;Suisse;Site web;DSI;4;16;non;Non;-1;28.5;31
+LD-03609;Santé;1-10;France;Site web;Opérationnel;3;6;non;Non;-1;14.0;22
+LD-01112;Éducation;51-200;Suisse;Recommandation;Dirigeant;4;16;non;Non;-1;87.0;22
+LD-02329;Industrie;51-200;Suisse;LinkedIn Ads;Achats;3;9;non;Non;-1;;23
+LD-01187;Logiciel;51-200;Maroc;Site web;Stagiaire;3;3;non;Non;57;84.1;67
+LD-04219;Transport;11-50;Maroc;LinkedIn Ads;Marketing;5;5;oui;Non;8;;51
+LD-01836;Industrie;201-1000;Suisse;Salon;Achats;2;10;oui;Non;117;60.1;56
+LD-04653;Éducation;11-50;Maroc;LinkedIn Ads;Achats;2;10;non;Non;-1;25.2;97
+LD-06944;Logiciel;201-1000;France;Salon;Dirigeant;1;4;non;Non;-1;;25
+LD-00434;Retail;201-1000;France;Webinar;Stagiaire;4;4;oui;Non;68;6.7;39
+LD-02413;Santé;51-200;Suisse;Site web;Marketing;3;9;oui;Non;-1;;65
+LD-03712;Retail;1000+;France;Salon;Achats;6;6;oui;Oui;-1;37.4;57
+LD-04278;Santé;1000+;France;Site web;Stagiaire;6;12;non;Non;147;70.2;30
+LD-02095;Logiciel;1000+;France;Recommandation;Stagiaire;4;20;oui;Non;-1;7.0;42
+LD-01906;Finance;201-1000;France;LinkedIn Ads;DSI;4;16;non;Non;-1;70.9;51
+LD-07898;Santé;1000+;France;Recommandation;Opérationnel;2;4;non;Non;-1;9.4;77
+LD-02248;Logiciel;201-1000;France;Achat de fichier;DSI;5;10;oui;Non;128;22.6;73
+LD-07308;Logiciel;1-10;France;Salon;Opérationnel;6;18;non;Non;-1;22.7;45
+LD-02932;Finance;1-10;Maroc;Achat de fichier;Marketing;2;10;non;Non;174;14.8;89
+LD-03227;Retail;11-50;Maroc;Achat de fichier;Stagiaire;3;15;non;Non;14;37.3;28
+LD-07758;Finance;11-50;France;Recommandation;DSI;5;10;oui;Non;239;10.1;46
+LD-01490;Retail;201-1000;France;Site web;Dirigeant;2;6;non;Non;105;43.7;58
+LD-05756;Éducation;11-50;France;Webinar;DSI;2;4;non;Non;-1;33.4;30
+LD-06499;Industrie;11-50;Suisse;Webinar;Dirigeant;6;12;non;Non;-1;;49
+LD-01438;BTP;201-1000;Maroc;Site web;Achats;4;8;non;Non;226;17.4;75
+LD-01084;BTP;11-50;France;Webinar;Achats;4;16;oui;Non;-1;;38
+LD-06403;Industrie;201-1000;France;Site web;Opérationnel;1;3;non;Non;-1;;71
+LD-04029;Retail;11-50;France;Achat de fichier;Dirigeant;3;15;oui;Oui;195;;66
+LD-07761;BTP;11-50;Suisse;Achat de fichier;Opérationnel;3;12;oui;Non;311;6.2;19
+LD-00004;Transport;51-200;Canada;LinkedIn Ads;Marketing;4;20;non;Non;194;21.2;24
+LD-02616;BTP;51-200;France;LinkedIn Ads;Marketing;4;12;non;Oui;-1;25.6;38
+LD-03646;Logiciel;1000+;Belgique;Site web;Opérationnel;2;6;oui;Non;-1;13.9;41
+LD-02216;Finance;51-200;France;Site web;Marketing;0;0;non;Non;158;;66
+LD-01707;Santé;11-50;Maroc;Salon;Opérationnel;6;6;non;Non;309;118.4;50
+LD-04003;Finance;1000+;France;Site web;Achats;3;6;oui;Non;-1;;39
+LD-06833;Retail;201-1000;France;Webinar;Achats;6;30;oui;Oui;-1;39.2;71
+LD-06278;Finance;11-50;France;LinkedIn Ads;Achats;1;5;non;Non;116;17.3;39
+LD-05773;Santé;51-200;France;Recommandation;DSI;3;12;non;Non;324;12.2;44
+LD-04221;Éducation;11-50;Maroc;Site web;Stagiaire;2;4;non;Non;345;20.9;21
+LD-07122;Transport;1-10;Belgique;LinkedIn Ads;Dirigeant;3;3;oui;Non;-1;;66
+LD-01730;Industrie;11-50;France;Site web;Achats;2;10;non;Non;-1;;22
+LD-05389;Finance;1-10;Belgique;Webinar;Marketing;2;2;non;Non;-1;46.0;47
+LD-06192;Industrie;51-200;France;LinkedIn Ads;DSI;4;4;non;Non;-1;22.9;18
+LD-07423;Logiciel;201-1000;Maroc;LinkedIn Ads;Dirigeant;1;3;oui;Non;-1;80.7;73
+LD-01146;Logiciel;201-1000;France;Webinar;Dirigeant;7;28;non;Non;-1;;59
+LD-07714;Logiciel;1-10;Belgique;Achat de fichier;Dirigeant;7;21;non;Oui;-1;;58
+LD-04596;Industrie;1-10;France;Achat de fichier;Marketing;2;4;non;Oui;-1;24.2;45
+LD-00311;Retail;51-200;France;Achat de fichier;DSI;0;0;oui;Non;-1;18.6;10
+LD-01035;Éducation;201-1000;France;Webinar;Marketing;7;21;non;Non;-1;;62
+LD-01944;Industrie;201-1000;France;Site web;Stagiaire;3;9;non;Non;193;5.0;43
+LD-00560;Industrie;11-50;France;LinkedIn Ads;Opérationnel;7;35;non;Non;-1;25.6;34
+LD-07194;Logiciel;1-10;France;Achat de fichier;Opérationnel;2;8;non;Non;310;;11
+LD-03167;Retail;1000+;France;Webinar;DSI;4;12;non;Non;-1;7.6;47
+LD-05356;Industrie;1-10;Suisse;Site web;Dirigeant;0;0;non;Non;-1;3.4;75
+LD-02886;Finance;11-50;Maroc;Achat de fichier;Achats;4;12;non;Non;200;;27
+LD-04212;Finance;51-200;France;LinkedIn Ads;Opérationnel;4;4;non;Non;296;13.2;47
+LD-00735;Industrie;11-50;France;Recommandation;Opérationnel;4;4;non;Non;-1;22.5;30
+LD-00189;Retail;11-50;France;Site web;Marketing;3;6;non;Non;94;24.6;47
+LD-02307;BTP;11-50;Canada;Webinar;Dirigeant;4;4;oui;Non;-1;56.7;21
+LD-06425;BTP;201-1000;France;LinkedIn Ads;DSI;2;4;non;Non;225;26.0;40
+LD-05591;Logiciel;1-10;France;Achat de fichier;Opérationnel;2;6;non;Oui;-1;27.4;32
+LD-05841;Retail;11-50;Suisse;Webinar;Achats;9;9;non;Oui;342;3.9;65
+LD-06349;Finance;11-50;Suisse;Webinar;Marketing;5;20;non;Non;336;;61
+LD-05553;Logiciel;11-50;Maroc;Webinar;DSI;5;25;non;Non;358;;27
+LD-03694;Logiciel;51-200;France;Achat de fichier;Marketing;3;12;oui;Non;-1;;58
+LD-06761;BTP;51-200;France;Salon;Opérationnel;3;15;non;Non;305;17.3;47
+LD-06291;Éducation;201-1000;France;Site web;Achats;4;12;oui;Non;319;57.2;77
+LD-05933;Santé;1-10;Suisse;Site web;DSI;5;5;non;Non;-1;7.3;43
+LD-07548;Retail;11-50;Belgique;Achat de fichier;DSI;1;4;non;Non;-1;;10
+LD-07655;Santé;1-10;France;Salon;Dirigeant;3;9;non;Non;321;5.2;79
+LD-07724;Santé;1-10;Canada;LinkedIn Ads;DSI;5;15;non;Non;198;40.9;41
+LD-03065;Industrie;201-1000;France;Site web;Opérationnel;4;4;oui;Non;250;12.0;82

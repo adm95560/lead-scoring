@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadscoring"
+version = "2.0.0"
+description = "Lead scoring sur n'importe quelle base de prospects : entraînement, score, explications SHAP, appli et API."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Adam Amrani" }]
+dependencies = [
+    "pandas>=2.2", "numpy>=1.26", "scikit-learn>=1.5", "xgboost>=2.0", "shap>=0.45", "joblib",
+    "PyYAML", "openpyxl", "pyarrow", "SQLAlchemy>=2.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40", "altair>=5"]
+api = ["fastapi>=0.110", "uvicorn", "python-multipart"]
+dev = ["pytest", "httpx", "ruff"]
+
+[project.scripts]
+leadscoring = "leadscoring.cli:main"
+
+[tool.setuptools]
+packages = ["leadscoring"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]

@@ -1,0 +1,78 @@
+# Jeu "Bank Marketing" (UCI) : appels de télémarketing d'une banque portugaise, 2008-2010.
+name: bank_marketing
+title: Bank Marketing (UCI)
+description: Campagnes d'appels d'une banque portugaise pour vendre un dépôt à terme (41 188 appels, 2008-2010).
+
+source:
+  path: data/bank-additional-full.csv.gz
+  sep: ";"
+
+target:
+  column: y
+  positive: ["yes"]
+
+# Connues seulement APRÈS coup : les utiliser serait de la fuite de données.
+# - duration : durée de l'appel
+# - campaign : total d'appels de la campagne (on arrête d'appeler ceux qui signent)
+exclude: [duration, campaign]
+
+categorical: [job, marital, education, default, housing, loan, contact, month, day_of_week, poutcome]
+numeric: [age, pdays, previous, emp.var.rate, cons.price.idx, cons.conf.idx, euribor3m, nr.employed]
+
+sentinels:
+  pdays: {value: 999, meaning: "Jamais contacté lors d'une campagne précédente"}
+
+# Indicateurs économiques : identiques pour tous les prospects appelés à une même date.
+context: [emp.var.rate, cons.price.idx, cons.conf.idx, euribor3m, nr.employed]
+
+# Les lignes sont dans l'ordre chronologique (mai 2008 → novembre 2010) : on entraîne sur les 80 %
+# les plus anciennes et on teste sur les 20 % les plus récentes, comme pour de futurs prospects.
+split:
+  method: temporal
+  test_size: 0.2
+
+# Le taux de signature passe de ~6 % à plus de 30 % dans le temps : une recalibration sur le passé
+# n'aide pas (testé : l'écart de calibration empire). L'outil affiche donc un rang, pas une probabilité.
+calibration: none
+
+# XGBoost est imposé pour rester compatible avec le site statique (docs/), qui recalcule les arbres
+# en JavaScript. En validation temporelle, la régression logistique fait pourtant mieux (voir metrics.json).
+deploy_model: xgboost
+
+aliases:
+  age: [âge, age_client]
+  job: [metier, métier, profession]
+
+labels:
+  age: Âge
+  job: Métier
+  marital: Situation familiale
+  education: Niveau d'études
+  default: Défaut de crédit
+  housing: Prêt immobilier
+  loan: Prêt personnel
+  contact: Canal de contact
+  month: Mois de l'appel
+  day_of_week: Jour de l'appel
+  poutcome: Résultat de la campagne précédente
+  previous: Nb de contacts avant cette campagne
+  pdays: Jours depuis le dernier contact
+  emp.var.rate: Variation de l'emploi (trimestre)
+  cons.price.idx: Indice des prix à la consommation
+  cons.conf.idx: Confiance des consommateurs
+  euribor3m: Taux Euribor 3 mois
+  nr.employed: Nombre d'employés (indicateur macro)
+
+value_labels:
+  poutcome: {success: succès, failure: échec, nonexistent: aucune}
+  contact: {cellular: portable, telephone: fixe}
+  month: {jan: janvier, feb: février, mar: mars, apr: avril, may: mai, jun: juin, jul: juillet, aug: août,
+          sep: septembre, oct: octobre, nov: novembre, dec: décembre}
+  day_of_week: {mon: lundi, tue: mardi, wed: mercredi, thu: jeudi, fri: vendredi}
+  default: {"no": non, "yes": oui, unknown: inconnu}
+  housing: {"no": non, "yes": oui, unknown: inconnu}
+  loan: {"no": non, "yes": oui, unknown: inconnu}
+  job: {student: étudiant, retired: retraité, blue-collar: ouvrier, admin.: employé administratif,
+        technician: technicien, services: services, management: cadre, entrepreneur: entrepreneur,
+        self-employed: indépendant, housemaid: employé de maison, unemployed: sans emploi, unknown: inconnu}
+  marital: {married: marié(e), single: célibataire, divorced: divorcé(e), unknown: inconnu}

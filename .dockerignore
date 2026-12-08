@@ -1,0 +1,14 @@
+.git
+.github
+**/__pycache__
+.pytest_cache
+.ruff_cache
+notebooks
+reports
+docs
+tests
+data/*.gz
+data/demo_b2b_leads.csv
+*.md
+!README.md
+.env

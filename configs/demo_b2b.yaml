@@ -1,0 +1,42 @@
+# Base de leads B2B FICTIVE (générée par scripts/make_demo_b2b.py) : elle sert à montrer qu'une base
+# aux colonnes, formats et codes totalement différents de UCI se branche avec un simple fichier de config.
+name: demo_b2b
+title: Leads B2B (démo fictive)
+description: 8 000 leads B2B fictifs (2023-2025) d'un éditeur de logiciel, avec le statut Gagné / Perdu.
+
+source:
+  path: data/demo_b2b_leads.csv
+
+target:
+  column: Statut
+  positive: [Gagné]
+
+id_column: Lead ID
+
+# Montant signé : connu seulement une fois le lead gagné (fuite de données).
+# Commentaire commercial : texte libre écrit pendant le suivi.
+exclude: [Montant signé (k€), Commentaire commercial]
+
+# Types détectés automatiquement (categorical / numeric non précisés).
+
+sentinels:
+  Jours depuis dernier échange: {value: -1, meaning: "Aucun échange avant ce lead"}
+
+split:
+  method: temporal
+  order_by: Date de création
+  test_size: 0.2
+
+# Taux de conversion stable dans le temps : la recalibration donne une vraie probabilité.
+calibration: isotonic
+
+aliases:
+  Lead ID: [id, id_lead, identifiant]
+  Source du lead: [source, canal, origine]
+  Taille entreprise: [taille, effectif]
+
+labels:
+  Livre blanc téléchargé: A téléchargé le livre blanc
+  Démo demandée: A demandé une démo
+  Visites site: Visites sur le site
+  Score engagement email: Engagement email (0-100)

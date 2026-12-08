@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lead Scoring</title>
-<meta name="claude:search" content="Outil web de lead scoring : il donne à chaque prospect d'une campagne de prospection téléphonique une probabilité de signer, trie la liste d'appels et explique chaque score. On règle la part des prospects que l'équipe peut appeler, on importe un fichier CSV et on consulte le détail d'un prospect. Page sombre bleu nuit avec une courbe de gain, un tableau priorisé et des barres d'explication SHAP.">
+<meta name="claude:search" content="Outil web de lead scoring : il donne à chaque prospect d'une campagne de prospection téléphonique un score, trie la liste d'appels et explique chaque score. On règle la part des prospects que l'équipe peut appeler, on importe un fichier CSV et on consulte le détail d'un prospect. Page sombre bleu nuit avec une courbe de gain, un tableau priorisé et des barres d'explication SHAP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--soft);paint-order:stro
 <div class="wrap top">
   <div class="intro">
     <h1>Lead scoring : qui appeler en priorité ?</h1>
-    <p class="lead">En appelant les 20 % de prospects les mieux notés, l'équipe obtient <b id="lead67">67 % des signatures</b>, plus de trois fois mieux qu'au hasard.</p>
+    <p class="lead">Sur de futurs prospects, en appelant les 20 % les mieux notés, l'équipe obtient <b id="lead67">–</b>, contre 20 % en appelant au hasard.</p>
     <div class="ctl">
       <div>
         <label>Vos prospects</label>
@@ -78,16 +78,16 @@ svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--soft);paint-order:stro
         <input type="range" id="cap" min="5" max="100" step="5" value="20">
       </div>
       <div class="res">
-        <div><div class="big" id="rScore">–</div><div class="k">signatures attendues avec le score</div></div>
+        <div><div class="big" id="rScore">–</div><div class="k">des signatures captées avec le score (estimation)</div></div>
         <div><div class="big soft" id="rRand">–</div><div class="k">au hasard</div></div>
         <div><div class="big" id="rGain" style="color:var(--sky)">–</div><div class="k" id="rCalls">appels</div></div>
       </div>
     </div>
   </div>
   <div class="chart">
-    <h2>Deux tiers des signatures se trouvent dans le premier cinquième de la liste</h2>
+    <h2>Les signatures se concentrent en haut de la liste triée</h2>
     <div class="fig"><svg id="gain" role="img" aria-label="Courbe de gain : part des signatures obtenues selon la part des prospects appelés"></svg></div>
-    <p class="note soft">Courbe de gain mesurée sur 8 238 appels de test. La ligne verticale suit la capacité choisie.</p>
+    <p class="note soft">Courbe de gain mesurée sur les 8 238 appels les plus récents, que le modèle n'a pas vus à l'entraînement (validation temporelle). La ligne verticale suit la capacité choisie.</p>
   </div>
 </div>
 <div class="wrap"><div class="ctx" id="ctx" hidden></div></div>
@@ -137,7 +137,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
     <div class="scroll">
       <table>
-        <thead><tr><th>Rang</th><th>À appeler</th><th>Prospect</th><th>Probabilité</th><th class="hide-s">Pourquoi</th></tr></thead>
+        <thead><tr><th>Rang</th><th>À appeler</th><th>Prospect</th><th>Score relatif</th><th class="hide-s">Pourquoi</th></tr></thead>
         <tbody id="rows"><tr><td colspan="5" class="soft" id="loading">Chargement du modèle…</td></tr></tbody>
       </table>
     </div>
@@ -168,12 +168,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div>
       <h3>Les données</h3>
       <p>41 188 appels réels d'une campagne de prospection d'une banque portugaise (2008 – 2010), pour vendre un dépôt à terme : profil du prospect, historique de contact, contexte économique, et signature ou non. Seulement <strong>11 %</strong> des appels aboutissent.</p>
-      <p>La <strong>durée de l'appel</strong> est exclue : elle prédit très bien la signature, mais on ne la connaît qu'après l'appel. Le modèle n'utilise que ce qu'on sait avant d'appeler.</p>
+      <p>La <strong>durée de l'appel</strong> est exclue : elle prédit très bien la signature, mais on ne la connaît qu'après l'appel. Le <strong>nombre d'appels de la campagne</strong> aussi : c'est un total de fin de campagne, et on arrête d'appeler ceux qui signent. Le modèle n'utilise que ce qu'on sait avant d'appeler.</p>
     </div>
     <div>
       <h3>Trois modèles comparés</h3>
-      <div class="scroll"><table class="mt"><thead><tr><th>Modèle</th><th style="text-align:right">AUC (validation croisée)</th><th style="text-align:right">Top 20 %</th></tr></thead><tbody id="models"></tbody></table></div>
-      <p class="note">Validation croisée à 5 plis, puis test sur 20 % des données mises de côté. Chaque score est expliqué avec SHAP, calculé ici directement dans le navigateur.</p>
+      <div class="scroll"><table class="mt"><thead><tr><th>Modèle</th><th style="text-align:right">AUC (test temporel)</th><th style="text-align:right">Top 20 %</th></tr></thead><tbody id="models"></tbody></table></div>
+      <p class="note">Entraînement sur les 80 % d'appels les plus anciens, test sur les 20 % les plus récents, comme pour de futurs prospects. Un découpage au hasard donne des chiffres plus flatteurs (AUC 0,81) mais irréalistes. Chaque score est expliqué avec SHAP, calculé ici directement dans le navigateur.</p>
     </div>
     <div>
       <h3>Ce que disent les données</h3>
@@ -183,7 +183,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <li>Les <strong>étudiants</strong> et les <strong>retraités</strong> signent 2 à 3 fois plus que la moyenne.</li>
         <li><strong>Insister ne paie pas</strong> : dès le 3ᵉ appel, le taux passe sous la moyenne.</li>
       </ul>
-      <p class="note">Limite : données d'une seule banque, de 2008 à 2010. En entreprise, le modèle serait réentraîné sur l'historique de l'équipe.</p>
+      <p class="note">Limites : données d'une seule banque, de 2008 à 2010, où le taux de signature passe d'environ 6 % à plus de 30 %. Le modèle aide à classer les prospects entre eux, mais ne prédit pas ce taux : l'outil affiche donc un rang et une priorité, pas une probabilité. En entreprise, le modèle serait réentraîné régulièrement sur l'historique récent de l'équipe.</p>
     </div>
   </div>
 </div>
@@ -202,7 +202,17 @@ const pct = v => Math.round(v * 100) + " %";
 const PER = 20;
 let model, scorer, data = [], page = 0, sel = null, ctxEffect = 0;
 
-const priority = s => s >= 0.5 ? "Haute" : s >= 0.2 ? "Moyenne" : "Basse";
+// Priorité selon la position du prospect parmi ceux de la période de test : 10 % les mieux notés,
+// puis les 20 % suivants (même règle que l'application et l'API Python). La probabilité brute n'est pas
+// fiable d'une période à l'autre ; le classement, si.
+const relScore = d => Math.round(scorer.percentile(d.score));
+const priority = d => relScore(d) >= 90 ? "Haute" : relScore(d) >= 70 ? "Moyenne" : "Basse";
+// Part des signatures captées en appelant la part c des prospects, lue sur la courbe de gain de test.
+function captured(c) {
+  const g = model.metrics.modeles[model.metrics.modele_retenu].courbe_gain;
+  for (let i = 1; i < g.length; i++) if (g[i].pct_appeles >= c) { const a = g[i - 1], b = g[i]; return a.pct_signatures + (b.pct_signatures - a.pct_signatures) * (c - a.pct_appeles) / (b.pct_appeles - a.pct_appeles); }
+  return 1;
+}
 
 function parseCSV(text) {
   const lines = text.replace(/^﻿/, "").split(/\r?\n/).filter(l => l.trim());
@@ -243,11 +253,10 @@ const capCount = () => Math.max(1, Math.round(data.length * $("cap").value / 100
 
 function render() {
   const k = capCount();
-  const withScore = data.slice(0, k).reduce((s, d) => s + d.score, 0);
-  const rand = data.reduce((s, d) => s + d.score, 0) / data.length * k;
+  const withScore = captured(k / data.length), rand = k / data.length;
   $("capOut").textContent = $("cap").value + " %";
-  $("rScore").textContent = Math.round(withScore);
-  $("rRand").textContent = Math.round(rand);
+  $("rScore").textContent = pct(withScore);
+  $("rRand").textContent = pct(rand);
   $("rGain").textContent = "×" + (withScore / rand).toFixed(1).replace(".", ",");
   $("rCalls").textContent = `pour ${k} appels sur ${data.length} prospects`;
   const ctx = $("ctx");
@@ -268,7 +277,7 @@ function renderRows(k) {
       <td class="n">${d.rank}</td>
       <td><span class="dot ${d.rank <= k ? "" : "off"}" title="${d.rank <= k ? "À appeler" : "Hors capacité"}"></span></td>
       <td>${esc(d.row.id_prospect)}</td>
-      <td><div class="pb"><i style="width:${Math.max(2, d.score * 90)}px"></i><span>${pct(d.score)}</span></div></td>
+      <td><div class="pb"><i style="width:${Math.max(2, relScore(d) * 0.9)}px"></i><span>${relScore(d)}</span></div></td>
       <td class="why hide-s">${up ? "<b>+</b> " + up : ""}${dn ? "<br><b>−</b> " + dn : ""}</td></tr>`;
   }).join("");
   $("page").textContent = `Page ${page + 1} sur ${pages}`;
@@ -281,8 +290,9 @@ function renderDetail() {
   const lbl = f => scorer.describe(f, r).split(" : ")[1];
   $("det").innerHTML = `
     <h3>Prospect ${esc(r.id_prospect)}</h3>
-    <div class="prob"><span class="big">${pct(d.score)}</span><span>de chances de signer<br><strong>Priorité ${priority(d.score).toLowerCase()}</strong> · rang ${d.rank}</span></div>
-    <p class="prof soft">${esc(r.age)} ans, ${esc(lbl("job"))}, ${esc(lbl("marital"))}. Campagne précédente : ${esc(lbl("poutcome"))}. Appels déjà passés dans cette campagne : ${esc(r.campaign)}.</p>
+    <div class="prob"><span class="big">${d.rank}<span class="soft" style="font-size:.5em"> / ${data.length}</span></span><span>rang dans la liste<br><strong>Priorité ${priority(d).toLowerCase()}</strong> · score relatif ${relScore(d)}</span></div>
+    <p class="prof soft">${r.age !== undefined && r.job !== undefined ? `${esc(r.age)} ans, ${esc(lbl("job"))}, ${esc(lbl("marital"))}. Campagne précédente : ${esc(lbl("poutcome"))}.`
+      : esc(scorer.features.slice(0, 4).map(f => scorer.describe(f, r)).join(" · "))}</p>
     <div class="bars">${top.map(w => `<div class="bar"><span class="t">${esc(w.text)}</span>
       <span class="l">${w.v < 0 ? `<i style="width:${Math.abs(w.v) / max * 100}%"></i>` : ""}</span>
       <span class="r">${w.v > 0 ? `<i style="width:${w.v / max * 100}%"></i>` : ""}</span></div>`).join("")}</div>
@@ -333,9 +343,9 @@ $("bEx").onclick = async () => {
   await load(await (await fetch("exemple_prospects.csv")).text(), () => "500 prospects du jeu de test, jamais vus par le modèle.");
 };
 $("copy").onclick = async () => {
-  const cols = ["rang", "id_prospect", "probabilite", "a_appeler", "points_forts", "points_faibles"], k = capCount();
+  const cols = ["rang", "id_prospect", "score_relatif", "priorite", "a_appeler", "points_forts", "points_faibles"], k = capCount();
   const q = v => /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-  const csv = [cols.join(";"), ...data.map(d => [d.rank, d.row.id_prospect, d.score.toFixed(4), d.rank <= k ? "oui" : "non",
+  const csv = [cols.join(";"), ...data.map(d => [d.rank, d.row.id_prospect, relScore(d), priority(d), d.rank <= k ? "oui" : "non",
     d.why.filter(w => w.v > 0).slice(0, 3).map(w => w.text).join(" · "), d.why.filter(w => w.v < 0).slice(0, 3).map(w => w.text).join(" · ")].map(v => q(String(v))).join(";"))].join("\n");
   try { await navigator.clipboard.writeText(csv); $("copy").textContent = "Liste copiée"; }
   catch { $("copy").textContent = "Copie impossible ici"; }
@@ -347,7 +357,7 @@ $("copy").onclick = async () => {
     model = await (await fetch("model.json")).json();
     scorer = new Scorer(model);
     const ms = model.metrics.modeles;
-    $("models").innerHTML = Object.entries(ms).map(([n, r]) => `<tr class="${n === model.metrics.modele_retenu ? "best" : ""}"><td>${esc(n)}</td><td class="n">${r.auc_cv_moyenne.toFixed(3).replace(".", ",")}</td><td class="n">${pct(r.signatures_top20)}</td></tr>`).join("");
+    $("models").innerHTML = Object.entries(ms).map(([n, r]) => `<tr class="${n === model.metrics.modele_retenu ? "best" : ""}"><td>${esc(n)}</td><td class="n">${r.auc_test.toFixed(3).replace(".", ",")}</td><td class="n">${pct(r.signatures_top20)}</td></tr>`).join("");
     $("lead67").textContent = pct(ms[model.metrics.modele_retenu].signatures_top20) + " des signatures";
     drawGain();
     await load(await (await fetch("exemple_prospects.csv")).text(), () => "500 prospects du jeu de test, jamais vus par le modèle.");
